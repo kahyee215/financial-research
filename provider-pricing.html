@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consenso PSP Provider Dashboard</title>
+  <title>PSP Pricing Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -2340,7 +2340,7 @@
 <body>
   <div class="shell">
     <header class="page-header">
-      <h1>Consenso PSP Provider Dashboard</h1>
+      <h1>PSP Pricing Dashboard</h1>
       <p>Compare corridor coverage, route-level pricing, channel economics, all-in cost, and onboarding readiness across local-fiat and stablecoin providers.</p>
     </header>
 
@@ -5832,7 +5832,7 @@
         ],
         rows: [
           ["Africa scope", "Account / VA", "Africa VA", "$5,000 / month", "Internal pricing record", "Ongoing", "Original Commercial Offering not supplied", "Confirmed Excel · internal dashboard record"],
-          ["Nigeria · NGN", "Pay-in / collection", "VA / bank transfer", "0.10%", "Internal pricing record", "Timing not confirmed", "Merchant DD by Consenso; PayFac / crypto model requires approval", "Confirmed Excel · internal dashboard record"],
+          ["Nigeria · NGN", "Pay-in / collection", "VA / bank transfer", "0.10%", "Internal pricing record", "Timing not confirmed", "Merchant due diligence is the applicant’s responsibility; PayFac / crypto models require approval", "Confirmed Excel · internal dashboard record"],
           ["Nigeria · NGN", "Settlement", "T+1 / instant", "0% / 0.05%", "Internal pricing record", "T+1 / instant", "Commercial attachment required", "Confirmed Excel · internal dashboard record"],
           ["Nigeria · NGN", "Pay-out / withdrawal", "Local payout", "0.05%", "Internal pricing record", "Not confirmed", "Local rail add-ons not disclosed", "Confirmed Excel · internal dashboard record"],
           ["Ghana · GHS", "Pay-in / collection", "VA / bank transfer", "0.40%", "Internal pricing record", "Timing not confirmed", "Account-fee allocation not confirmed", "Confirmed Excel · internal dashboard record"],
@@ -5845,7 +5845,7 @@
         ],
         conditions: [
           "The supplied contract is a draft with blank effective date / Company fields and no signature.",
-          "Consenso performs merchant due diligence; PayFac, crypto and money-transfer models require provider approval.",
+          "The applicant performs merchant due diligence; PayFac, crypto and money-transfer models require provider approval.",
           "API integration is contemplated, but completed integration and production status are not implied."
         ],
         missing: [
@@ -6016,7 +6016,7 @@
           "Nigeria merchants may pass transaction fees to customers from the dashboard; other markets must contact Paystack for automatic fee passing."
         ],
         missing: [
-          "Aggregator / PayFac eligibility, contracting entity, merchant KYB flow, prohibited industries and Consenso onboarding eligibility.",
+          "Aggregator / PayFac onboarding eligibility, contracting entity, merchant KYB flow and prohibited industries.",
           "Beneficiary payout / transfer pricing, FX conversion, stablecoin capability, reserve, chargeback, refund, dispute and failed-payment fees.",
           "Underlying settlement banks, account ownership, cut-off times, VAT treatment details and binding commercial terms."
         ]
@@ -6092,7 +6092,7 @@
           ["Global", "Onboarding / setup", "GMA platform", "$2,000", "One-time", "Before activation", "Not included in monthly minimum commitment", "FV Bank GMA Proposal · page 4"],
           ["Global", "Account issuance", "Individual GMA", "$7", "One-time per GMA", "At issuance", "Full named bank account; individual customers outside the US available in Phase 1", "FV Bank GMA Proposal · pages 2–4"],
           ["Global", "Account issuance", "Non-NBFI business GMA", "$100", "One-time per GMA", "At issuance", "Businesses outside and inside the US available in Phase 1", "FV Bank GMA Proposal · pages 3–4"],
-          ["Global", "Account issuance", "NBFI business GMA", "$200", "One-time per GMA", "Phase 2", "Treasury-movement use case; Consenso eligibility must be confirmed", "FV Bank GMA Proposal · pages 3–4"],
+          ["Global", "Account issuance", "NBFI business GMA", "$200", "One-time per GMA", "Phase 2", "Treasury transfers; applicant eligibility requires confirmation", "FV Bank GMA Proposal · pages 3–4"],
           ["Global", "Funding requirement", "Reserved account", "$100,000", "Refreshed at the start of every month", "Before service", "Used to debit monthly and transaction fees", "FV Bank GMA Proposal · page 4"],
           ["Global", "Platform / API", "GMA platform", "$5,000 / month", "Ongoing", "Monthly", "Platform, API, compliance, and support; excluded from monthly minimum commitment", "FV Bank GMA Proposal · pages 4 and 9"],
           ["Global", "Minimum commitment", "Eligible usage fees", "$15,000 / month", "Month 4 onward", "Monthly", "Months 0–3: $0; includes GMA, transaction, conversion, and card issuance fees but excludes setup and platform fee", "FV Bank GMA Proposal · pages 4 and 9"],
@@ -6123,7 +6123,7 @@
           "The proposal is dated 2026-08-07 and valid for two weeks."
         ],
         missing: [
-          "Whether Consenso qualifies for Phase 1 or must wait for Phase 2 NBFI support, including the exact contracting entity and underlying-merchant eligibility.",
+          "Phase 1 eligibility versus Phase 2 NBFI support, including the contracting entity and eligibility of underlying merchants.",
           "Local-payout rail, SLA, limit, beneficiary model, underlying payout partner, failure / return fees, and whether the 75 bps FX markup uses a disclosed reference rate.",
           "How the reserved balance and monthly minimum are operationally debited, safeguarded, refreshed, and treated at termination.",
           "PYUSD-specific conversion pricing, USDT / USDC networks, cut-off times, stablecoin failure handling, custody boundary, and API scope."
@@ -9836,7 +9836,7 @@
       ["Reference Pricing", "Reference Pricing"],
       ["\u8d27\u5e01\u624b\u7eed\u8d39\u4ef7\u683c\u8868", "Currency Fee Schedule"],
       ["Payment Services Agreement draft；Commercial Offering \u7f3a\u5931", "Payment Services Agreement draft; Commercial Offering missing"],
-      ["Consenso \u8d1f\u8d23 merchant DD；PayFac/crypto \u7c7b\u4e1a\u52a1\u9700\u5ba1\u6279", "Consenso performs merchant due diligence; PayFac and crypto business models require approval"],
+      ["The applicant \u8d1f\u8d23 merchant DD；PayFac/crypto \u7c7b\u4e1a\u52a1\u9700\u5ba1\u6279", "The applicant performs merchant due diligence; PayFac and crypto business models require approval"],
       ["\u5408\u540c\u660e\u786e\u63d0\u4f9b API", "API expressly supported by contract"],
       ["\u786e\u8ba4 Excel · VelaFi sheet", "Confirmed Excel · VelaFi sheet"],
       ["\u786e\u8ba4 Excel · \u5df2\u4e0b\u8d26\u53f7", "Confirmed Excel · account provisioned"],
