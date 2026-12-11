@@ -1,1 +1,259 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local Stablecoins for Cash on Delivery | Kah Yee Wong</title><style>*{box-sizing:border-box}body{margin:0;background:#fcfbf7;color:#201f1c;font:17px/1.62 Georgia,serif}main,nav,footer{max-width:1000px;margin:auto;padding:22px clamp(20px,5vw,62px)}nav,footer{font:15px Arial,sans-serif;border-bottom:1px solid #b8b3a7;display:flex;justify-content:space-between}a{color:#1c403b;text-underline-offset:4px}h1{font-size:clamp(38px,6vw,67px);line-height:1.02;letter-spacing:-.035em;max-width:850px;margin:36px 0 20px}h2{margin:35px 0 8px;font-size:26px;line-height:1.2}.intro{font-size:21px;max-width:780px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font:14px/1.45 Arial,sans-serif}td,th{padding:11px 9px;border-bottom:1px solid #d3cfc4;text-align:left;vertical-align:top}th{background:#e8e9df}input,select{font:inherit;padding:6px;max-width:100%}.card{border-top:1px solid #b8b3a7;padding:4px 0 12px}.card h2{margin-top:16px}.controls{display:flex;flex-wrap:wrap;gap:18px}.controls label{display:grid;font:14px/1.6 Arial,sans-serif}.result{padding:18px;background:#e8e9df}footer{margin-top:30px;border-bottom:0;border-top:1px solid #b8b3a7}details{margin:18px 0}summary{cursor:pointer;font-weight:bold}</style><nav><b>Kah Yee Wong</b><a href="index.html">Research portfolio</a></nav><main><h1>Local Stablecoins for Cash on Delivery</h1><p class="intro">Compared cash collection and merchant settlement workflows to assess where an order-linked settlement record could reduce reconciliation delays.</p><h2>Where a cash order loses its identity</h2><p>A courier can collect the right amount while the merchant still cannot match a bank credit to a particular delivery. A depot may deposit hundreds of orders together. Refusals, short payments and refunds make the batch amount difficult to reconcile against the order ledger.</p><div class="scroll"><table><thead><tr><th>Step</th><th>Existing cash workflow</th><th>Proposed local-currency settlement</th></tr></thead><tbody><tr><td>At the door</td><td>Customer pays the courier in cash.</td><td>Customer pays in cash. The delivery record includes an order ID.</td></tr><tr><td>At the depot</td><td>Staff count the cash and compare it with courier manifests.</td><td>Staff record exceptions and assign confirmed receipts to a batch.</td></tr><tr><td>At deposit</td><td>A bank or PSP credits a lump sum. Staff match three sets of records.</td><td>After the cash credit is verified, a settlement record references the batch and its order IDs.</td></tr><tr><td>Merchant settlement</td><td>The platform nets fees and refunds and arranges FX and payout.</td><td>Authorised firms transfer or redeem the balance, reconcile exception events and arrange merchant payout.</td></tr></tbody></table></div><h2>What the design could change</h2><p>A shared batch reference can reduce duplicate matching across the depot, logistics company and platform. An order-linked rebate could reward timely deposit. Both require a reliable record of the physical handover. A false delivery scan or missing bank deposit remains an operational exception.</p><h2>Local denomination and dollar settlement</h2><p>Local denomination keeps courier fees, refunds and working balances in the currency of the order. A dollar token may offer deeper liquidity on the cross-border leg. The better route depends on executable FX prices, redemption terms and the currency the merchant ultimately needs.</p><h2>Test design</h2><p>Compare matched batches by time from verified deposit to merchant credit, unmatched orders, unresolved exceptions and all-in FX cost. Record the cost of minting, redemption and disputes. The timing improvements in the design are hypotheses. Business-only circulation still requires a jurisdiction-specific review of custody, licensing and redemption.</p></main><footer>Kah Yee Wong · Financial research</footer></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local Stablecoin Market Opportunity: COD</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --panel: #ffffff;
+      --ink: #1f2933;
+      --muted: #637083;
+      --line: #d8dee8;
+      --focus: #111827;
+      --bad: #991b1b;
+      --bad-soft: #fef2f2;
+      --good: #007f72;
+      --good-soft: #e6f6f3;
+      --orange-soft: #fff8eb;
+      --peach-soft: #fff1e8;
+      --aqua-soft: #eefcfb;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+    header { padding: 18px 24px; background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+    h1 { margin: 0 0 6px; font-size: 21px; line-height: 1.2; font-weight: 720; }
+    .subtitle { margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    main { max-width: 1380px; margin: 0 auto; padding: 18px 24px 54px; }
+    section { background: var(--panel); border: 1px solid var(--line); padding: 18px 20px 20px; margin-bottom: 18px; }
+    h2 { margin: 0 0 22px; color: var(--focus); font-size: 17px; line-height: 1.25; font-weight: 760; }
+    h3 { margin: 0 0 14px; color: var(--focus); font-size: 14px; line-height: 1.3; font-weight: 760; }
+    .plain { margin: 0 0 16px; max-width: 1180px; color: #344155; font-size: 13px; line-height: 1.6; }
+    .bullet-list { margin: 0 0 18px 0; padding-left: 18px; max-width: 1180px; color: #344155; font-size: 13px; line-height: 1.6; }
+    .bullet-list li { margin-bottom: 8px; }
+    .callout { margin: 18px 0 24px; padding: 22px 18px; background: #f8fafc; border: 1px solid var(--line); border-left: 4px solid var(--focus); color: #273244; font-size: 14px; line-height: 1.68; }
+    .callout.good { border-left-color: var(--good); background: var(--good-soft); }
+    .callout.bad { border-left-color: var(--bad); background: var(--bad-soft); }
+    .callout strong { color: var(--focus); font-weight: 780; }
+    .chart-title, .visual-title { margin: 24px 0 14px; color: var(--focus); font-size: 14px; font-weight: 760; line-height: 1.3; }
+    .green-text { color: var(--good); font-weight: 780; }
+    .red-text { color: var(--bad); font-weight: 780; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .info-card { border: 1px solid var(--line); background: #fff; padding: 30px 22px; min-height: 176px; }
+    .label { margin-bottom: 12px; color: var(--muted); font-size: 11px; font-weight: 760; text-transform: uppercase; letter-spacing: .06em; }
+    .info-card .headline { margin: 0 0 18px; color: var(--focus); font-size: 18px; font-weight: 760; line-height: 2.1; }
+    .info-card p, .node-card p, .side-row p, .block p, .local-fiat-card p, .vs-card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.52; }
+
+    .donut-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .donut-card { min-height: 168px; border: 1px solid var(--line); background: #fff; padding: 20px 16px 34px; display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: center; position: relative; }
+    .donut { --p: 70; width: 82px; height: 82px; border-radius: 50%; background: conic-gradient(var(--good) calc(var(--p) * 1%), #edf1f5 0); display: grid; place-items: center; position: relative; }
+    .donut::after { content: ""; position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #fff; }
+    .donut span { position: relative; z-index: 1; color: var(--focus); font-weight: 760; font-size: 14px; }
+    .donut-text b { display: block; color: var(--focus); font-size: 14px; margin-bottom: 4px; }
+    .donut-text p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.42; }
+    .source-inline { position: absolute; left: 16px; right: 16px; bottom: 9px; color: #94a3b8; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .comparison-table { display: grid; grid-template-columns: 126px 1fr 1fr; border: 1px solid var(--line); background: #fff; }
+    .comparison-table > div { border-bottom: 1px solid #e5e9f0; padding: 12px; color: #344155; font-size: 12.7px; line-height: 1.46; }
+    .comparison-table .head { background: #f8fafc; color: #475569; font-size: 11px; font-weight: 760; text-transform: uppercase; letter-spacing: .035em; }
+    .comparison-table .dim { color: var(--focus); font-weight: 760; }
+    .comparison-table .bank-cell { background: #fffafa; }
+    .comparison-table .stable-cell { background: #fbfffd; }
+
+    .network-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .network-level { border: 1px solid var(--line); background: #fff; }
+    .level-head { padding: 11px 12px; background: #f8fafc; border-bottom: 1px solid var(--line); color: var(--focus); font-size: 13px; font-weight: 760; }
+    .node-card { padding: 11px 12px; border-bottom: 1px solid #eef2f6; min-height: 86px; }
+    .node-card:last-child { border-bottom: 0; }
+    .node-card b { display: block; color: var(--focus); font-size: 13px; margin-bottom: 4px; }
+    .node-card .examples { color: #344155; font-size: 12px; margin-bottom: 4px; }
+
+    .four-compare { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .four-card { border: 1px solid var(--line); background: #fff; padding: 18px 16px; min-height: 236px; }
+    .four-card h3 { margin: 0 0 12px; color: var(--focus); font-size: 15px; font-weight: 760; }
+    .four-card .red-line { color: var(--bad); font-weight: 780; font-size: 13px; line-height: 1.58; }
+    .four-card .vs { margin: 16px 0 14px; color: var(--muted); font-size: 15px; font-weight: 760; }
+    .four-card .green-line { color: var(--good); font-weight: 780; font-size: 13px; line-height: 1.58; }
+    .three-compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .three-card { border: 1px solid var(--line); background: #fff; padding: 18px 16px; min-height: 220px; }
+    .three-card h3 { margin: 0 0 12px; color: var(--focus); font-size: 15px; font-weight: 760; }
+    .three-card .red-line { color: var(--bad); font-weight: 780; font-size: 13px; line-height: 1.58; }
+    .three-card .vs { margin: 16px 0 14px; color: var(--muted); font-size: 15px; font-weight: 760; }
+    .three-card .green-line { color: var(--good); font-weight: 780; font-size: 13px; line-height: 1.58; }
+    .comparison-table-wrap { border: 1px solid var(--line); background: #fff; overflow: hidden; }
+
+    .two-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+    .panel { border: 1px solid var(--line); background: #fff; padding: 16px 16px 14px; position: relative; }
+    .side-row { display: grid; grid-template-columns: 84px minmax(0,1fr); gap: 12px; align-items: flex-start; padding: 11px 0; position: relative; }
+    .side-row + .side-row { border-top: 1px solid #eef2f6; }
+    .tag { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 0 10px; border-radius: 999px; background: #f3f4f6; border: 1px solid #e5e7eb; color: #4b5563; font-family: var(--mono); font-size: 11px; font-weight: 700; line-height: 1; white-space: nowrap; }
+    .tag-a { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 0 10px; border-radius: 999px; background: #fef2f2; border: 1px solid #991b1b; color: #991b1b; font-family: var(--mono); font-size: 11px; font-weight: 700; line-height: 1; white-space: nowrap; }
+    .tag-b { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 0 10px; border-radius: 999px; background: #e6f6f3; border: 1px solid #007f72; color: #007f72; font-family: var(--mono); font-size: 11px; font-weight: 700; line-height: 1; white-space: nowrap; }
+    .tag-t { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 0 10px; border-radius: 999px; background: #4b5563; border: 1px solid #4b5563; color: #f3f4f6; font-family: var(--mono); font-size: 11px; font-weight: 700; line-height: 1; white-space: nowrap; }
+    .side-row b { display: block; margin: 0 0 4px; color: var(--focus); font-size: 13px; line-height: 1.35; }
+    .side-row:last-child::after { display: none; }
+    .side-row:last-child { padding-bottom: 4px; }
+    .side-row.total .tag { background: #111827; border-color: #111827; color: #fff; }
+
+    .source { margin: 14px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+    .source a { color: #145ea8; text-decoration: none; }
+
+    @media (max-width: 1100px) {
+      main { padding: 14px; }
+      .grid-3, .donut-grid, .network-grid, .four-compare { grid-template-columns: 1fr; }
+      .comparison-table { grid-template-columns: 1fr; }
+      .comparison-table .head:not(:first-child) { display: none; }
+      .comparison-table .dim { background: #f8fafc; }
+      .timeline-line.three, .timeline-line.four, .timeline-line.two { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Local Stablecoin Market Opportunity: COD</h1>
+    <div class="subtitle">A local stablecoin can change how businesses pool, reconcile and settle COD cash while preserving the delivery process. Customers still pay cash and couriers still record orders. Instead of matching bank statements, depot spreadsheets and courier records across three systems, businesses can verify each amount against its orders on one shared ledger.</div>
+  </header>
+
+  <main>
+    <section>
+      <h2>COD Is How Most E-Commerce Gets Done in Emerging Markets</h2>
+      <div class="callout">
+        With cash on delivery (COD), the customer pays the courier in cash when the goods arrive.<br />
+        🛒 COD is a mainstream form of e-commerce settlement in markets across the Middle East, Southeast Asia, Africa and Latin America.<br />
+        💰 From the arrival of goods through delivery, cash collection and conversion back to RMB, the cycle commonly exceeds half a month. The delay ties up sellers’ working capital.
+      </div>
+      <div class="grid-3">
+        <div class="info-card"><div class="label">Consumer side</div><div class="headline">Cash payment</div><p>Customers can inspect goods before paying in cash. This builds trust without requiring a card, wallet or bank account.</p></div>
+        <div class="info-card"><div class="label">Infra side</div><div class="headline">Multi-tier cash collection</div><p>Cash travels from the buyer through couriers, depots and regional agents to the logistics company’s head office.</p></div>
+        <div class="info-card"><div class="label">Merchant side</div><div class="headline">Long collection cycle</div><p>Chinese sellers typically wait half a month between delivery confirmation and receipt of RMB, slowing working capital turnover.</p></div>
+      </div>
+
+      <div class="chart-title">COD today</div>
+      <div class="donut-grid">
+        <div class="donut-card"><div class="donut" style="--p:70"><span>60-80%</span></div><div class="donut-text"><b>MENA</b><p>COD still accounts for a large share of transactions in some markets and is a major source of cash flow in e-commerce fulfilment.</p></div><div class="source-inline">CODRocket 2025, Logistics Middle East</div></div>
+        <div class="donut-card"><div class="donut" style="--p:82"><span>82%</span></div><div class="donut-text"><b>Vietnam</b><p>Share of online merchants offering COD, reflecting its continued importance for conversion.</p></div><div class="source-inline">Cafe24 summary</div></div>
+        <div class="donut-card"><div class="donut" style="--p:80"><span>80%</span></div><div class="donut-text"><b>Philippine</b><p>Share of online merchants offering COD. Cash remains a mainstream payment option.</p></div><div class="source-inline">Cafe24 summary</div></div>
+        <div class="donut-card"><div class="donut" style="--p:28"><span>28%</span></div><div class="donut-text"><b>Nigeria</b><p>COD remains important in a fragmented online retail payments market.</p></div><div class="source-inline">RetailYft 2026</div></div>
+      </div>
+      <div class="callout good"><strong>📌 COD generates recurring daily collections without relying on subsidies. Cash pooling, reconciliation, settlement and refunds each present a potential use for a local stablecoin.</strong></div>
+    </section>
+
+    <section>
+      <h2>Before vs. After: A Side-by-Side Comparison</h2>
+      <div class="visual-title">Traditional COD and local stablecoin workflows</div>
+      <div class="two-panels">
+        <div class="panel"><h3>Traditional COD cash flow</h3>
+          <div class="side-row"><div class="tag">D-2/D-1</div><div><b>Goods arrive</b><p>Goods clear customs and enter the warehouse for sorting</p></div></div>
+          <div class="side-row"><div class="tag">D0</div><div><b>Courier scans and delivers</b><p>The platform records delivery confirmation for each order</p></div></div>
+          <div class="side-row"><div class="tag">Evening of D0 / D1</div><div><b>Courier returns cash to depot</b><p>Depot counts cash and checks it against delivery records</p></div></div>
+          <div class="side-row"><div class="tag">T+1</div><div><b>Outlet deposits cash with bank or PSP</b><p>Subject to opening hours</p></div></div>
+          <div class="side-row"><div class="tag">T+1</div><div><b>Bank or PSP confirms receipt</b><p>The statement shows only the total, with no order details</p></div></div>
+          <div class="side-row"><div class="tag-a">T+2/T+3</div><div><b>Regional agents aggregate deposits</b><p>The bank reports a total. Staff match it to orders in Excel.</p></div></div>
+          <div class="side-row"><div class="tag-a">T+3/T+7</div><div><b>Logistics provider or platform receives local currency</b><p>Refusals, refunds, shortfalls and theft are hard to distinguish. Reconciling one discrepancy can require weeks of records.</p></div></div>
+          <div class="side-row"><div class="tag-a">T+7/T+10</div><div><b>Platform converts funds in batches</b><p>Buyer’s local fiat → USD. Exchange rate movements can delay conversion.</p></div></div>
+          <div class="side-row"><div class="tag-a">T+10/T+12</div><div><b>Cross-border remittance</b><p>USD via SWIFT → seller’s local currency. Bank opening hours and intermediary processing add 2–5 days.</p></div></div>
+          <div class="side-row"><div class="tag-a">T+12/T+15</div><div><b>Domestic bank converts and credits funds</b><p>Seller receives local currency, completing the cycle</p></div></div>
+          <div class="side-row"><div class="tag-t">Total</div><div><b>About T+15</b><p>The full cash cycle takes more than half a month</p></div></div>
+        </div>
+        <div class="panel"><h3>Local stablecoin workflow</h3>
+          <div class="side-row"><div class="tag">D-2/D-1</div><div><b>Goods arrive</b><p>Goods clear customs and enter the warehouse for sorting</p></div></div>
+          <div class="side-row"><div class="tag">D0</div><div><b>Courier scans and delivers</b><p>The platform records delivery confirmation for each order</p></div></div>
+          <div class="side-row"><div class="tag">Evening of D0 / D1</div><div><b>Courier returns cash to depot</b><p>Depot counts cash and checks it against delivery records</p></div></div>
+          <div class="side-row"><div class="tag">T+1</div><div><b>Outlet deposits cash with bank or PSP</b><p>Subject to opening hours</p></div></div>
+          <div class="side-row"><div class="tag">T+1</div><div><b>Bank or PSP confirms deposit and mints local stablecoins tagged with the order batch hash</b><p>All parties can verify the batch amount and the hash of its order ID list</p></div></div>
+          <div class="side-row"><div class="tag-b">Instant</div><div><b>Platform confirms receivable</b><p>Order details are available immediately without manual matching</p></div></div>
+          <div class="side-row"><div class="tag-b">Instant</div><div><b>Rules-based exception handling</b><p>Rules automatically process refusals, refunds, shortfalls and penalties</p></div></div>
+          <div class="side-row"><div class="tag-b">Instant</div><div><b>Immediate on-chain FX</b><p>Buyer’s local stablecoin → seller’s local stablecoin in minutes, without waiting for an exchange rate window</p></div></div>
+          <div class="side-row"><div class="tag-b">Instant</div><div><b>Seller converts to fiat</b><p>Seller’s local stablecoin → local fiat in minutes, completing the cycle</p></div></div>
+          <div class="side-row"><div class="tag-b">—</div><div><b>—</b><p>—</p></div></div>
+          <div class="side-row"><div class="tag-t">Total</div><div><b>About T+7</b><p>The cycle takes one week, over 50% shorter than the traditional route</p></div></div>
+        </div>
+        </div>
+        <div class="callout good"><strong>📌 Cash collection (1–2 days) and local pooling and settlement (3–7 days) take the same time. Reducing cross-border FX and remittance from 7–8 days to minutes brings the total cycle from roughly 15 days to 7, a reduction of over 50%.</strong></div>
+    </section>
+
+
+    <section>
+      <h2>The Cash Points Are Already There</h2>
+      <ul class="bullet-list">
+        <li>COD already requires a collection network. Couriers deliver cash to depots daily, depots pool it for regional agents, and those agents settle with logistics providers.</li>
+        <li>A local stablecoin can use existing outlets. In principle, conversion can occur wherever cash is digitised, changing cash → bank deposit into cash → local stablecoin.</li>
+        <li>Cash still has to be counted and deposited, sometimes after queuing, and the bank or PSP must confirm receipt. The efficiency gains begin after digitisation.</li>
+      </ul>
+
+      <div class="visual-title">Existing COD outlets</div>
+      <div class="network-grid">
+        <div class="network-level"><div class="level-head">L1 Cash outlets</div><div class="node-card"><b>Logistics company depots</b><div class="examples">J&T, LBC, Sagawa Express</div><p>Daily courier deposits</p></div><div class="node-card"><b>Partner collection points</b><div class="examples">Local retailers and family-run shops</div><p>Cash collection in remote areas</p></div></div>
+        <div class="network-level"><div class="level-head">L2 Deposit banks</div><div class="node-card"><b>Commercial bank branches</b><div class="examples">BNI and other commercial banks</div><p>Cash deposits into corporate accounts</p></div><div class="node-card"><b>State-owned or policy banks</b><div class="examples">India Post Payments Bank</div><p>Bank coverage in remote areas</p></div></div>
+        <div class="network-level"><div class="level-head">L3 Agent networks</div><div class="node-card"><b>Bank-authorised retail agents</b><div class="examples">Caixa agents in Brazil and agents in Indonesia</div><p>Alternative to bank branches</p></div><div class="node-card"><b>Mobile money agents</b><div class="examples">M-Pesa、GCash Pera Outlet</div><p>Cash top-ups for digital wallets</p></div></div>
+        <div class="network-level"><div class="level-head">L4 Frequently visited outlets</div><div class="node-card"><b>Convenience stores, supermarkets, pawnshops and post offices</b><div class="examples">Alfamart、7-Eleven、Cebuana、India Post</div><p>Dense network of cash access points</p></div></div>
+      </div>
+
+      <div class="visual-title">Efficiency after cash digitisation</div>
+      <div class="comparison-table-wrap">
+        <div class="comparison-table">
+          <div class="head">Dimension</div><div class="head">cash → bank deposit</div><div class="head">cash → local stablecoin</div>
+          <div class="dim">Order-level records</div><div class="bank-cell">Bank statements show a single total. Staff manually match hundreds of orders in Excel.</div><div class="stable-cell">The deposit carries the order batch hash. Once confirmed, the on-chain entry permanently links the amount to the orders.</div>
+          <div class="dim">Reconciliation across tiers</div><div class="bank-cell">Depot → regional agent → head office. Each maintains its own spreadsheet and versions frequently diverge.</div><div class="stable-cell">All parties share the same on-chain receipts. Head office can verify any depot directly.</div>
+          <div class="dim">Audit trail</div><div class="bank-cell">Paper delivery receipts, bank statements and spreadsheets often disagree.</div><div class="stable-cell">An order hash retrieves the on-chain receipt, tracing the courier scan through to the head office entry and cutting audit time from weeks to minutes.</div>
+          <div class="dim">Risk of misappropriation</div><div class="bank-cell">Regional agents can withhold funds until head office discovers the shortfall at T+3 or T+7.</div><div class="stable-cell">Deposits are recorded on-chain immediately, linking the funds to order receipts and removing that opportunity for diversion.</div>
+        </div>
+      </div>
+
+      <div class="visual-title"><span class="green-text">local stablecoin</span> can also incentivise transparency and traceability, which <span class="red-text">local fiat</span>  cannot do</div>
+      <div class="three-compare">
+        <div class="three-card"><h3>Small rebates</h3><div class="red-line">Bank fees may exceed the value of a small rebate.</div><div class="vs">🆚</div><div class="green-line">Local stablecoin gas costs are low enough to pay a separate rebate on every order.</div></div>
+        <div class="three-card"><h3>Rebate on deposit</h3><div class="red-line">Banks process deposits and rebates in separate systems. Delays make rebates less useful to couriers.</div><div class="vs">🆚</div><div class="green-line">A smart contract can pay the rebate as soon as the deposit is confirmed.</div></div>
+        <div class="three-card"><h3>Order traceability</h3><div class="red-line">Bank statements show totals that cannot be matched to order numbers.</div><div class="vs">🆚</div><div class="green-line">Each rebate carries an order hash that can be checked at any time.</div></div>
+      </div>
+
+      <div class="callout good"><strong>📌 As cash moves up the COD chain, order details can be lost or distorted. Bank statements show aggregate amounts, making individual orders difficult to trace back to delivery. A local stablecoin can reward couriers for recording details at the source and improve traceability throughout the chain.</strong></div>
+    </section>
+
+    <section>
+      <h2>Why Local Stablecoin Beats USD Stablecoin for COD</h2>
+      <div class="callout">
+        <strong>Case Study：<a href="https://www.circle.com/pressroom/circle-and-lianlian-global-announce-collaboration-to-explore-next-generation-cross-border-payments" target="_blank" rel="noreferrer">LianLian Global × Circle</a></strong><br />
+        
+        💼 Cross-border payments and settlement are among LianLian Global’s core businesses. Its local payment services for COD merchants include the following:
+        <ul class="bullet-list" style="margin-top:10px;">
+          <li>Flexible funding lets eligible merchants receive part of their proceeds soon after shipment, easing the working capital pressure of long collection cycles.</li>
+          <li>Automated risk assessment estimates refusal risk. Local licensed partners support compliant fund flows and payments in currencies including dirhams and riyals.</li>
+        </ul>
+        🤝 LianLian Global and USDC issuer Circle signed a memorandum of understanding covering the following areas:
+        <ul class="bullet-list" style="margin-top:10px;">
+          <li>Using USDC to improve cross-border transaction efficiency</li>
+          <li>Connecting traditional payments and blockchains through Circle Payments Network for near-real-time settlement</li>
+          <li>Supporting future payment applications on Circle’s Layer 1 blockchain, Arc</li>
+          <li>Expanding into emerging markets to broaden market access and economic participation through digital payments</li>
+        </ul>
+        🚀 In COD, USDC and local stablecoins both affect the stages after cash enters the digital system.
+      </div>
+      <div class="visual-title">For COD, <span class="green-text">local stablecoin</span> is a better fit than <span class="red-text">USD stablecoin</span> </div>
+      <div class="four-compare">
+        <div class="four-card"><h3>FX costs</h3><div class="red-line">Cash → USD → merchant’s local currency requires two conversions, each with a cost.</div><div class="vs">🆚</div><div class="green-line">Cash → local stablecoin → merchant’s currency or stablecoin requires only one FX conversion, lowering costs.</div></div>
+        <div class="four-card"><h3>Order reconciliation</h3><div class="red-line">A USDC transfer record alone cannot be matched to a COD order denominated in local cash.</div><div class="vs">🆚</div><div class="green-line">Recording the order ID, courier and depot at deposit links the payment to the local-currency COD order.</div></div>
+        <div class="four-card"><h3>Outlet incentives</h3><div class="red-line">USDC costs and user experience are a poor fit for local participants, limiting its value for network expansion.</div><div class="vs">🆚</div><div class="green-line">Per-order rebates can be paid directly to couriers and outlets.</div></div>
+        <div class="four-card"><h3>Handling local exceptions</h3><div class="red-line">Refunds, redelivery, warehousing, shipping charges and outlet commissions are local expenses. Paying in USDC requires repeated conversions.</div><div class="vs">🆚</div><div class="green-line">Local stablecoins can be allocated directly to these expenses and other local operations.</div></div>
+      </div>
+      <div class="callout good"><strong>📌 The core COD issues arise before the cross-border transfer. Cash collection, orders, refunds and commissions are local. The case for a local stablecoin is its ability to link local funds, order records and incentives in the destination market.</strong></div>
+    </section>
+
+    <section>
+      <h2>Regulatory Risk Mitigation</h2>
+      <div class="bullet-list">
+        <li><strong>No direct consumer interaction</strong>: Customers still pay the courier in cash. There is no payment QR code, wallet balance or top-up step.</li>
+        <li><strong>A settlement record for businesses</strong>: The on-chain stablecoin circulates among logistics companies, depots, regional agents and platforms. Customers cannot exchange it or use it to pay.</li>
+        <li><strong>An internal ledger</strong>: Its function is to record receipt and ownership of the cash for a specific COD order. Customers cannot spend it on goods.</li>
+        <li><strong>Denominated in local fiat</strong>: One local stablecoin unit is pegged to one local currency unit. It does not float, trade or circulate publicly. As with bank bookkeeping, balances are recorded, here on a distributed ledger.</li>
+      </div>
+      <div class="callout good"><strong>📌 Purpose: more efficient, convenient COD settlement and ledger management with a better user experience.</strong></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
