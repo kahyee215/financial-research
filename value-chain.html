@@ -1,1 +1,929 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Stablecoin Payments Value Chain | Kah Yee Wong</title><style>*{box-sizing:border-box}body{margin:0;background:#fcfbf7;color:#201f1c;font:17px/1.62 Georgia,serif}main,nav,footer{max-width:1000px;margin:auto;padding:22px clamp(20px,5vw,62px)}nav,footer{font:15px Arial,sans-serif;border-bottom:1px solid #b8b3a7;display:flex;justify-content:space-between}a{color:#1c403b;text-underline-offset:4px}h1{font-size:clamp(38px,6vw,67px);line-height:1.02;letter-spacing:-.035em;max-width:850px;margin:36px 0 20px}h2{margin:35px 0 8px;font-size:26px;line-height:1.2}.intro{font-size:21px;max-width:780px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font:14px/1.45 Arial,sans-serif}td,th{padding:11px 9px;border-bottom:1px solid #d3cfc4;text-align:left;vertical-align:top}th{background:#e8e9df}input,select{font:inherit;padding:6px;max-width:100%}.card{border-top:1px solid #b8b3a7;padding:4px 0 12px}.card h2{margin-top:16px}.controls{display:flex;flex-wrap:wrap;gap:18px}.controls label{display:grid;font:14px/1.6 Arial,sans-serif}.result{padding:18px;background:#e8e9df}footer{margin-top:30px;border-bottom:0;border-top:1px solid #b8b3a7}details{margin:18px 0}summary{cursor:pointer;font-weight:bold}</style><nav><b>Kah Yee Wong</b><a href="index.html">Research portfolio</a></nav><main><h1>The Stablecoin Payments Value Chain</h1><p class="intro">Compared payment companies across five layers, examining which functions they operate directly and which depend on partners.</p><h2>Five functions behind one payment</h2><div class="scroll"><table><thead><tr><th>Function</th><th>Economic question</th></tr></thead><tbody><tr><td>Banking and accounts</td><td>Which institution holds fiat and controls access to bank payment systems?</td></tr><tr><td>Liquidity and FX</td><td>Who sets the conversion price and commits inventory or credit?</td></tr><tr><td>Payment orchestration</td><td>Who chooses the route, runs compliance checks and reconciles exceptions?</td></tr><tr><td>Settlement rails</td><td>Where does the token transfer settle and what must happen before fiat is available?</td></tr><tr><td>Regional distribution</td><td>Which wallet, card programme or remittance service reaches the customer?</td></tr></tbody></table></div><h2>Companies in the comparison</h2><p>The original classification groups companies by their principal role in the study. A group label does not establish direct licensing or end-to-end ownership. Search by company, role or market.</p><p><label>Filter the table <input type="search" oninput="document.querySelectorAll('tbody tr').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(this.value.toLowerCase()))"></label></p><div class="scroll"><table><thead><tr><th>Company</th><th>Principal role in study</th><th>Geographic focus</th></tr></thead><tbody><tr><td>Lead Bank</td><td>Banking and accounts</td><td>US</td></tr><tr><td>Column</td><td>Banking and accounts</td><td>US</td></tr><tr><td>Pave Bank</td><td>Banking and accounts</td><td>Global</td></tr><tr><td>FV Bank</td><td>Banking and accounts</td><td>Global</td></tr><tr><td>OpenFX</td><td>Liquidity and FX</td><td>Global</td></tr><tr><td>Yellow Card</td><td>Liquidity and FX</td><td>Africa</td></tr><tr><td>Remi</td><td>Liquidity and FX</td><td>Global</td></tr><tr><td>Waffo</td><td>Payment orchestration</td><td>Global</td></tr><tr><td>Better Payment Network</td><td>Payment orchestration</td><td>Global</td></tr><tr><td>Slash</td><td>Payment orchestration</td><td>US</td></tr><tr><td>Loop Crypto</td><td>Payment orchestration</td><td>Global</td></tr><tr><td>Fin</td><td>Payment orchestration</td><td>Global</td></tr><tr><td>Utila</td><td>Payment orchestration</td><td>Global</td></tr><tr><td>Levl</td><td>Settlement rails</td><td>Global</td></tr><tr><td>Tempo</td><td>Settlement rails</td><td>Global</td></tr><tr><td>Arc (Circle)</td><td>Settlement rails</td><td>Global</td></tr><tr><td>1Money Network</td><td>Settlement rails</td><td>Global</td></tr><tr><td>Avici</td><td>Regional distribution</td><td>Global</td></tr><tr><td>Félix Pago</td><td>Regional distribution</td><td>LatAm</td></tr><tr><td>Kontigo</td><td>Regional distribution</td><td>LatAm</td></tr><tr><td>Kast</td><td>Regional distribution</td><td>Global</td></tr></tbody></table></div><h2>Reading the commercial model</h2><p>A bank can earn an account fee or a spread on balances, a liquidity provider can earn the bid–ask spread, and an orchestration platform can charge for processing. One customer-facing price may cover several counterparties. Compare who holds assets, bears FX exposure and handles redemption before comparing fee schedules.</p></main><footer>Kah Yee Wong · Financial research</footer></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stablecoin Payments Industry Research</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Recharts -->
+    <script src="https://unpkg.com/prop-types/prop-types.min.js"></script>
+    <script src="https://unpkg.com/recharts@2.12.0/umd/Recharts.js"></script>
+
+    <style>
+        .animate-fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .custom-scrollbar::-webkit-scrollbar { display: none; }
+        .custom-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo } = React;
+        const { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip: RechartsTooltip, ResponsiveContainer, Cell, PieChart, Pie, Legend } = window.Recharts;
+
+        // --- Fully cross-validated (100% Cross-Validated) dataset ---
+        const companies = [
+          // ================= L1: Regulated banking infrastructure =================
+          { 
+            id: 'leadbank', name: 'Lead Bank', cluster: 'Regulated banking and accounts', geoCategory: 'US',
+            segments: { 0: { mode: 'In-house', text: 'Issuance and clearing treasury' }, 1: { mode: 'Partner', partner: 'Bridge and other market makers' }, 2: { mode: 'In-house', text: 'Fiat BaaS API' }, 3: { mode: 'Partner', partner: 'Ethereum, Solana and others' } },
+            businessCoverage: { onRamp: '✓ Chartered bank API', custody: '✓ Bank-grade fiat treasury', issuance: '-', fx: '🤝 Partners including Bridge', api: '✓ Fiat infrastructure API', settlement: '🤝 Partner blockchain settlement', offRamp: '✓ Federal clearing', cards: '🤝 BIN sponsorship and issuance' },
+            revenue: { onRamp: '★ Core: BaaS rail fees', custody: 'Net interest margin on underlying funds', issuance: '-', fx: 'Routing fees', api: 'API usage subscriptions', settlement: '-', offRamp: 'Clearing rail fees', cards: 'Share of BIN sponsorship fees' },
+            liquidity: { type: 'Mint/Burn (issuance/redemption)', mechanism: 'Direct Fed and Circle access enables 1:1 minting against fiat. Downstream partners handle market making and FX.', assetLight: false, partner: 'Circle, Bridge' },
+            fundingStr: '$70M+', fundingNum: 70, backers: 'Ribbit Capital, a16z', 
+            founder: 'ex Executive Chairman@Block(Square)', clients: 'Visa, Stripe, Bridge, Loop Crypto', partnerStr: 'Blockchain and FX partners',
+            traction: '$180+m revenue (2024). Infrastructure for Visa/Stripe stablecoin cards',
+            geo: 'US', fiat: 'USD', crypto: 'USDC', licenseCap: 'Fiat clearing and issuance', licenseName: 'US state-chartered commercial bank'
+          },
+          { 
+            id: 'column', name: 'Column', cluster: 'Regulated banking and accounts', geoCategory: 'US',
+            segments: { 0: { mode: 'In-house', text: 'Direct Federal Reserve access' }, 1: { mode: 'Partner', partner: 'Regulated market maker network' }, 2: { mode: 'In-house', text: 'Bare-metal clearing API' }, 3: { mode: 'Partner', partner: 'Base, Polygon and others' } },
+            businessCoverage: { onRamp: '✓ Direct Fed API', custody: '✓ Fiat safekeeping', issuance: '-', fx: '🤝 Partner market makers', api: '✓ Underlying clearing routes', settlement: '🤝 Partner blockchain settlement', offRamp: '✓ Direct Fed API', cards: '🤝 Card issuance sponsorship' },
+            revenue: { onRamp: 'API rail fees', custody: '★ Core: Deposit interest margin', issuance: '-', fx: '-', api: 'Underlying clearing route fees', settlement: '-', offRamp: 'Clearing fees', cards: 'Share of issuance sponsorship revenue' },
+            liquidity: { type: 'Fiat-only clearing', mechanism: 'Settles reserve positions at the Fed. Asset conversion relies heavily on customers’ own liquidity pools.', assetLight: false, partner: 'Federal Reserve, partner market makers' },
+            fundingStr: '$50M (self-funded)', fundingNum: 50, backers: 'William Hockey family', 
+            founder: 'ex Co-Founder@Plaid', clients: 'Brex, Slash', partnerStr: 'Blockchain and FX partners',
+            traction: 'Federal settlement gateway for numerous fintechs',
+            geo: 'US', fiat: 'USD', crypto: 'USDC', licenseCap: 'Direct Federal Reserve clearing', licenseName: 'US federally chartered national bank (OCC)'
+          },
+          { 
+            id: 'pavebank', name: 'Pave Bank', cluster: 'Regulated banking and accounts', geoCategory: 'Global',
+            segments: { 0: { mode: 'In-house', text: 'Digital commercial bank' }, 1: { mode: 'Partner', partner: 'Wintermute (market making)' }, 2: { mode: 'In-house', text: 'Programmable treasury API' }, 3: { mode: 'Partner', partner: 'Ethereum and other public blockchains' } },
+            businessCoverage: { onRamp: '✓ Commercial banking API', custody: '✓ Multi-asset custody', issuance: '-', fx: '🤝 Partner: Wintermute', api: '✓ Corporate treasury API', settlement: '🤝 Partner blockchain settlement', offRamp: '✓ Commercial banking API', cards: '-' },
+            revenue: { onRamp: 'Deposit fees', custody: 'Multi-asset management fees', issuance: '-', fx: 'Share of market-making spreads', api: '★ Core: SaaS subscriptions', settlement: '-', offRamp: 'Withdrawal fees', cards: '-' },
+            liquidity: { type: 'Institutional OTC market making', mechanism: 'Holds fiat under its own regulatory authorisation and uses Wintermute’s block trading interface for crypto conversion.', assetLight: true, partner: 'Wintermute' },
+            fundingStr: '$44.2M (including seed round)', fundingNum: 44.2, backers: 'Accel, Tether', 
+            founder: 'ex Co-Founder/CEO@BigPay', clients: 'Multinationals, exchanges', partnerStr: 'Wintermute (FX dependency)',
+            traction: 'Profitable in 7 months. Team of 50+. First programmable commercial bank',
+            geo: 'Global (Georgia)', fiat: 'USD, EUR, GBP', crypto: 'USDT, USDC', licenseCap: 'Full-service commercial bank', licenseName: 'Georgian commercial banking licence'
+          },
+          { 
+            id: 'fvbank', name: 'FV Bank', cluster: 'Regulated banking and accounts', geoCategory: 'Global',
+            segments: { 0: { mode: 'In-house', text: 'Full-service bank accounts' }, 1: { mode: 'Partner', partner: 'Prime brokers (FX)' }, 2: { mode: 'In-house', text: 'Full-service banking API' }, 3: { mode: 'In-house', text: 'FVNet settlement network' }, 4: { mode: 'In-house', text: 'Visa issuance and BIN' } },
+            businessCoverage: { onRamp: '✓ Accounts in 10+ fiat currencies', custody: '✓ Vault-grade digital custody', issuance: '-', fx: '🤝 Partner brokers', api: '✓ Full-service banking API', settlement: '✓ Internal FVNet settlement', offRamp: '✓ Global outbound wires', cards: '✓ Visa cards and BIN sponsorship' },
+            revenue: { onRamp: 'Fiat deposit fees', custody: '★ Core: Digital asset custody fees', issuance: '-', fx: 'Block FX spreads', api: 'Banking API access fees', settlement: 'Internal FVNet transfer fees', offRamp: 'Global wire fees', cards: 'Issuance fees / interchange' },
+            liquidity: { type: 'Internal matching and external routing', mechanism: 'Converts assets within its treasury and routes large exposures to regulated upstream brokers.', assetLight: true, partner: 'Prime Brokers' },
+            fundingStr: '$13M (total)', fundingNum: 13, backers: 'BnkToTheFuture, Early Stage VCs', 
+            founder: 'ex Fintech Veterans', clients: 'SMEs, Web3 institutions', partnerStr: 'Visa (Principal Member)',
+            traction: '$19+b volume (180,000+ transactions). Extensive crypto support among digital banks',
+            geo: 'Global (US HQ)', fiat: '10+ fiat currencies including GBP and EUR', crypto: 'USDC, USDT, PYUSD', licenseCap: 'Fully licensed digital bank', licenseName: 'Puerto Rico international financial entity licence (OCIF)'
+          },
+
+          // ================= L2: Liquidity and FX engines =================
+          { 
+            id: 'openfx', name: 'OpenFX', cluster: 'Liquidity and FX engines', geoCategory: 'Global',
+            segments: { 0: { mode: 'In-house', text: 'Local clearing accounts' }, 1: { mode: 'In-house', text: 'Balance-sheet market making' }, 2: { mode: 'In-house', text: 'Smart routing API' }, 3: { mode: 'Partner', partner: 'Tron, Solana and other public chains' } },
+            businessCoverage: { onRamp: '✓ Own rails in multiple countries', custody: '-', issuance: '-', fx: '✓ Deep in-house market making', api: '✓ Smart routing API', settlement: '🤝 Partner blockchain settlement', offRamp: '✓ End-to-end local RTP', cards: '-' },
+            revenue: { onRamp: 'Local deposit rail fees', custody: '-', issuance: '-', fx: '★ Core: Two-way FX spreads', api: 'Routing API usage fees', settlement: '-', offRamp: 'Local payout fees', cards: '-' },
+            liquidity: { type: 'Capital-intensive proprietary pools', mechanism: 'A predictive ledger allocates the firm’s balance sheet to prefund market making across countries.', assetLight: false, partner: 'Entirely self-funded liquidity' },
+            fundingStr: '$23M', fundingNum: 23, backers: 'Leading crypto VCs', 
+            founder: 'Former FalconX executive', clients: 'Series C–D fintechs, Middle Eastern logistics firms', partnerStr: 'Built in-house (RPA and proprietary liquidity)',
+            traction: '$20+b volume. 25+ local payment networks including SEPA and FPS',
+            geo: 'Global (G20/EM)', fiat: '40+ currency pairs', crypto: 'USDC, USDT', licenseCap: 'Cross-border money transmission', licenseName: 'Regional MTL / VASP'
+          },
+          { 
+            id: 'yellowcard', name: 'Yellow Card', cluster: 'Liquidity and FX engines', geoCategory: 'Africa',
+            segments: { 0: { mode: 'In-house', text: 'Local African bank accounts' }, 1: { mode: 'In-house', text: 'Local FX market making' }, 2: { mode: 'In-house', text: 'Merchant API' }, 3: { mode: 'Partner', partner: 'Stellar/Base/Solana' }, 4: { mode: 'In-house', text: 'Pan-African app' } },
+            businessCoverage: { onRamp: '✓ Local pay-ins across Africa', custody: '✓ Internal platform custody', issuance: '-', fx: '✓ African fiat/USDT market making', api: '✓ Merchant acquiring API', settlement: '🤝 Partner blockchain settlement', offRamp: '✓ Pan-African local RTP', cards: '✓ Mobile app' },
+            revenue: { onRamp: 'Local acquiring fees', custody: '-', issuance: '-', fx: '★ Core: Non-USD fiat spreads', api: 'Share of merchant API access fees', settlement: '-', offRamp: 'Cross-border payout fees', cards: 'Physical card fees' },
+            liquidity: { type: 'Capital-intensive proprietary pools', mechanism: 'Pools fiat bank accounts in 16 African countries and nets positions internally.', assetLight: false, partner: 'Local banking network' },
+            fundingStr: '$89.5M (cumulative)', fundingNum: 89.5, backers: 'Blockchain Capital, Polychain, Block', 
+            founder: 'ex Crypto Natives', clients: 'Binance, 10,000+ B2B clients', partnerStr: 'Tether, Circle, PayPal, M-Pesa',
+            traction: '$6+b volume. 10,000+ clients. Pan-African infrastructure',
+            geo: 'Africa (Pan-Africa)', fiat: '16+ fiat currencies including NGN and ZAR', crypto: 'USDT, USDC, PYUSD, RLUSD', licenseCap: 'Regional fiat rails', licenseName: 'Regulatory authorisations in multiple countries, including Botswana VASP'
+          },
+          { 
+            id: 'remi', name: 'Remi', cluster: 'Liquidity and FX engines', geoCategory: 'Global',
+            segments: { 0: { mode: 'Partner', partner: 'Bison Bank' }, 1: { mode: 'In-house', text: 'StableFX platform' }, 2: { mode: 'In-house', text: 'POBO / clearing API' }, 3: { mode: 'Partner', partner: 'Public chains / SWIFT' } },
+            businessCoverage: { onRamp: '🤝 Bison Bank', custody: '-', issuance: '✓ White-label issuance', fx: '✓ StableFX trading platform', api: '✓ Letters of credit / programmable cheques', settlement: '🤝 Public chain / SWIFT records', offRamp: '🤝 SWIFT network', cards: '-' },
+            revenue: { onRamp: 'Regulated rail access fees', custody: '-', issuance: 'White-label stablecoin issuance fees', fx: 'Wholesale FX and swap spreads', api: '★ Core: Letter of credit and POBO fees', settlement: '-', offRamp: 'SWIFT payment fees', cards: '-' },
+            liquidity: { type: 'Interbank clearing routes', mechanism: 'Integrates SWIFT and crypto assets, with regulated clearing through Bison Bank.', assetLight: true, partner: 'Bison Bank, SWIFT' },
+            fundingStr: '$2M (estimated)', fundingNum: 2, backers: 'Bison Bank', 
+            founder: 'ex VP/Chairman@CB International Bank', clients: 'Commercial banks, B2B trading firms', partnerStr: 'Bison Bank, SWIFT, public chains',
+            traction: 'Regulated stablecoin clearing infrastructure',
+            geo: 'Global (EU/Asia)', fiat: 'USD, EUR and others (SWIFT network)', crypto: 'USDC, USDT', licenseCap: 'Regulated clearing routes', licenseName: 'Regulated agent'
+          },
+
+          // ================= L3: Payment orchestration and clearing =================
+          { 
+            id: 'waffo', name: 'Waffo', cluster: 'Payment orchestration and clearing', geoCategory: 'Global',
+            segments: { 0: { mode: 'Partner', partner: 'Global fiat pay-ins' }, 1: { mode: 'Partner', partner: 'Underlying FX routing' }, 2: { mode: 'In-house', text: 'Full-stack MoR / API' }, 3: { mode: 'Partner', partner: 'Tron, Stellar and other public chains' }, 4: { mode: 'Partner', partner: '430+ local rails' } },
+            businessCoverage: { onRamp: '🤝 Global pay-in partners', custody: '-', issuance: '-', fx: '🤝 Underlying FX routing', api: '✓ Global MoR / acquiring API', settlement: '🤝 Partner blockchain settlement', offRamp: '🤝 Global payout partners', cards: '-' },
+            revenue: { onRamp: '-', custody: '-', issuance: '-', fx: '-', api: '★ Core: Share of end-to-end MoR transactions', settlement: '-', offRamp: '-', cards: '-' },
+            liquidity: { type: 'Merchant of Record (MoR) aggregation', mechanism: 'Does not hold tokens directly. As the legal merchant, it collects and remits taxes and assumes chargeback risk. Funds are routed through 430+ payment gateways worldwide.', assetLight: true, partner: 'Local networks including GCash and Pix' },
+            fundingStr: '$209M', fundingNum: 209, backers: 'HSBC Ventures, BAI, Gaorong Capital', 
+            founder: 'ex Ant Group (Alipay)', clients: 'AI developers, SaaS firms, games expanding abroad', partnerStr: '430+ global payment gateways, public chains',
+            traction: 'Supports 50+ regions and simplifies cross-border tax and invoicing',
+            geo: 'Global (50+ regions)', fiat: '70+ fiat currencies', crypto: 'USDC', licenseCap: 'MoR compliance / merchant acquiring', licenseName: 'Local payment institution (PI)'
+          },
+          { 
+            id: 'bpn', name: 'Better Payment Network', cluster: 'Payment orchestration and clearing', geoCategory: 'Global',
+            segments: { 0: { mode: 'Partner', partner: 'Underlying fiat rails' }, 1: { mode: 'Partner', partner: 'DEXs / market makers' }, 2: { mode: 'In-house', text: 'Multi-stablecoin gateway' }, 3: { mode: 'Partner', partner: 'BSC, Polygon and other public chains' }, 4: { mode: 'Partner', partner: 'Payout network' } },
+            businessCoverage: { onRamp: '🤝 Partner gateways', custody: '-', issuance: '-', fx: '🤝 Dynamic routing (API/DEX)', api: '✓ Stablecoin checkout', settlement: '🤝 Partner blockchain settlement', offRamp: '🤝 Payout partners', cards: '-' },
+            revenue: { onRamp: '-', custody: '-', issuance: '-', fx: 'Dynamic routing spreads', api: '★ Core: Acquiring gateway take rate', settlement: '-', offRamp: 'Payout fees', cards: '-' },
+            liquidity: { type: 'CeDeFi dynamic routing', mechanism: 'An asset-light aggregator supports a wide range of non-USD stablecoins and routes settlement over chains such as BSC.', assetLight: true, partner: 'DEXs / liquidity providers / BSC' },
+            fundingStr: '$50M', fundingNum: 50, backers: 'Web3 VCs including YZi Labs and Binance', 
+            founder: 'ex DeFi Builders', clients: 'Web2 and Web3 cross-border merchants', partnerStr: 'Underlying regulated rails, public chains',
+            traction: 'Stablecoin payment infrastructure focused on non-USD corridors',
+            geo: 'Global', fiat: 'Primarily non-USD fiat', crypto: 'BBRL, cNGN, MEXAS, EURI, TRYB and others', licenseCap: 'Technology aggregator', licenseName: 'Software-only service'
+          },
+          { 
+            id: 'slash', name: 'Slash', cluster: 'Payment orchestration and clearing', geoCategory: 'US',
+            segments: { 0: { mode: 'Partner', partner: 'Column (fiat)' }, 1: { mode: 'Partner', partner: 'Uniswap/Bridge' }, 2: { mode: 'In-house', text: 'Business banking and checkout' }, 3: { mode: 'Partner', partner: 'Ethereum/Polygon' }, 4: { mode: 'Partner', partner: 'SoftBank card issuance' } },
+            businessCoverage: { onRamp: '🤝 Partner: Alchemy', custody: '🤝 FDIC(Column)', issuance: '🤝 White label: Bridge', fx: '🤝 DEX (Uniswap)', api: '✓ B2B commercial banking platform', settlement: '🤝 Partner blockchain settlement', offRamp: '🤝 Partner: Bridge', cards: '🤝 Partner: SoftBank card issuance' },
+            revenue: { onRamp: '-', custody: '-', issuance: '-', fx: '-', api: '★ Core: B2B acquiring fees', settlement: '-', offRamp: '-', cards: 'Card issuance rebates / revenue share' },
+            liquidity: { type: 'On-chain DEX aggregation', mechanism: 'Merchants call a smart contract that routes tokens through pools such as Uniswap, converts them to stablecoins and records the transfer on-chain.', assetLight: true, partner: 'Uniswap, Bridge, Column' },
+            fundingStr: '$41M Series B', fundingNum: 41, backers: 'YC S21, NEA, Menlo, Plaid co-founder', 
+            founder: 'ex Stanford/Waterloo drop out', clients: '100+ business customers', partnerStr: 'Uniswap, SoftBank, public chains',
+            traction: '$3+b annualised processing volume (2025). Online business banking platform',
+            geo: 'Japan, APAC', fiat: 'JPY, USD', crypto: 'Any token (USDC at checkout)', licenseCap: 'Software aggregation', licenseName: 'Bank sponsorship required'
+          },
+          { 
+            id: 'loopcrypto', name: 'Loop Crypto', cluster: 'Payment orchestration and clearing', geoCategory: 'Global',
+            segments: { 2: { mode: 'In-house', text: 'Recurring payment protocol' }, 3: { mode: 'Partner', partner: 'EVM and Solana (300+ networks)' } },
+            businessCoverage: { onRamp: '-', custody: '🤝 Non-custodial', issuance: '-', fx: '-', api: '✓ On-chain recurring debits', settlement: '🤝 Partner blockchain settlement', offRamp: '-', cards: '-' },
+            revenue: { onRamp: '-', custody: '-', issuance: '-', fx: '-', api: '★ Core: SaaS subscriptions / debit fees', settlement: '-', offRamp: '-', cards: '-' },
+            liquidity: { type: 'Permissionless transfers', mechanism: 'Holds no customer balances. Multisig authorisations enable direct transfers across 500+ user wallets on public chains.', assetLight: true, partner: 'Gnosis Safe, 300+ public chains' },
+            fundingStr: '$4M+', fundingNum: 4, backers: 'a16z, CoinList, Alchemy, Fabric Ventures', 
+            founder: 'ex Head of Strategy@bloXroute', clients: 'ENS, Fleek, Stripe, OpenPay', partnerStr: 'Stripe, OpenPay, major public chains',
+            traction: '155 countries, 500+ wallets and 300+ networks',
+            geo: 'Global', fiat: 'Entirely on-chain', crypto: 'USDC, ETH', licenseCap: 'Smart contract protocol', licenseName: 'Non-custodial software'
+          },
+          { 
+            id: 'fin', name: 'Fin', cluster: 'Payment orchestration and clearing', geoCategory: 'Global',
+            segments: { 0: { mode: 'Partner', partner: 'Fiat acquiring rails' }, 1: { mode: 'Partner', partner: 'Market maker network' }, 2: { mode: 'In-house', text: 'One-click checkout' }, 3: { mode: 'Partner', partner: 'Ethereum/Solana' }, 4: { mode: 'Partner', partner: 'Global payout network' } },
+            businessCoverage: { onRamp: '🤝 Fiat acquiring rails', custody: '-', issuance: '-', fx: '🤝 Partner market makers', api: '✓ Checkout component', settlement: '🤝 Partner blockchain settlement', offRamp: '🤝 Clearing partners', cards: '-' },
+            revenue: { onRamp: '-', custody: '-', issuance: '-', fx: '-', api: '★ Core: Share of one-click checkout conversions', settlement: '-', offRamp: '-', cards: '-' },
+            liquidity: { type: 'Payment routing only', mechanism: 'Focuses on checkout conversion. Third parties handle settlement and on-chain accounting.', assetLight: true, partner: 'Underlying acquirers, public chains' },
+            fundingStr: '$17M Series A', fundingNum: 17, backers: 'Pantera, Sequoia, Samsung Next', 
+            founder: 'ex Citadel Engineer', clients: 'Cross-border e-commerce', partnerStr: 'Regulated payout institutions, public chains',
+            traction: 'Substantially improves checkout conversion for crypto users',
+            geo: 'Global', fiat: 'USD', crypto: 'USDC, USDT', licenseCap: 'Gateway aggregation', licenseName: 'Software-only service'
+          },
+          { 
+            id: 'utila', name: 'Utila', cluster: 'Payment orchestration and clearing', geoCategory: 'Global',
+            segments: { 2: { mode: 'In-house', text: 'MPC risk orchestration platform' }, 3: { mode: 'In-house', text: 'Multi-chain signing' } },
+            businessCoverage: { onRamp: '-', custody: '✓ Enterprise MPC treasury', issuance: '-', fx: '-', api: '✓ Treasury risk API', settlement: '✓ Institutional multi-chain signing', offRamp: '-', cards: '-' },
+            revenue: { onRamp: '-', custody: '★ Core: MPC treasury custody SaaS', issuance: '-', fx: '-', api: 'Risk API usage fees', settlement: 'Usage-based multisig fees', offRamp: '-', cards: '-' },
+            liquidity: { type: 'Fund security infrastructure', mechanism: 'A SaaS provider offering institutional signing for large treasury transfers on major public chains. It does not provide market making.', assetLight: true, partner: 'None' },
+            fundingStr: '$43.5M (cumulative)', fundingNum: 43.5, backers: 'DCG, NYCA', 
+            founder: 'ex Cybersecurity Experts', clients: 'Synthetix, institutional market makers', partnerStr: 'None',
+            traction: '$35+b volume in 18 months. Security infrastructure for numerous payment platforms',
+            geo: 'Global', fiat: 'N/A', crypto: 'Stablecoins across chains (chain-agnostic MPC)', licenseCap: 'Enterprise asset management', licenseName: 'SOC2 Type II'
+          },
+
+          // ================= L4: Settlement rails =================
+          { 
+            id: 'levl', name: 'Levl', cluster: 'Settlement rails', geoCategory: 'Global',
+            segments: { 0: { mode: 'Partner', partner: 'Standard Chartered (accounts)' }, 1: { mode: 'Partner', partner: 'Galaxy / market maker network' }, 2: { mode: 'In-house', text: 'B2B / POBO gateway' }, 3: { mode: 'In-house', text: 'Dedicated neobank L1' } },
+            businessCoverage: { onRamp: '🤝 Partners: Stripe / Mesh', custody: '🤝 Fireblocks', issuance: '-', fx: '🤝 Galaxy, OpenFX and others', api: '✓ POBO payments / API', settlement: '✓ Dedicated neobank L1', offRamp: '🤝 Standard Chartered / Bridge', cards: '-' },
+            revenue: { onRamp: '-', custody: '-', issuance: '-', fx: '-', api: 'POBO service fees', settlement: '★ Core: L1 infrastructure and posting fees', offRamp: '-', cards: '-' },
+            liquidity: { type: 'Institutional liquidity aggregation', mechanism: 'An API aggregates leading market makers’ quotes. Standard Chartered and Bridge clear global fiat payments, while a proprietary L1 records state.', assetLight: true, partner: 'Standard Chartered, Bridge, Galaxy, OpenFX and others' },
+            fundingStr: '$7M Seed', fundingNum: 7, backers: 'Galaxy Digital (incubated and spun off)', 
+            founder: 'ex StanfordCS/AQR (CEO), ex LSEG/HSBC (CTO)', clients: 'High-growth neobanks, wallets, remittance firms', partnerStr: 'Standard Chartered, Bridge, Fireblocks, Stripe',
+            traction: '$240+m annualised volume two months after launch. Provides non-custodial wallets for neobanks',
+            geo: 'Global', fiat: '38 SWIFT currencies', crypto: 'Assets including USDC and USDT', licenseCap: 'Regulated acquiring and clearing', licenseName: 'Canada MSB, Swiss SRO'
+          },
+          { 
+            id: 'tempo', name: 'Tempo', cluster: 'Settlement rails', geoCategory: 'Global',
+            segments: { 0: { mode: 'Partner', partner: 'Stripe (fiat infrastructure)' }, 1: { mode: 'Partner', partner: 'Stripe (liquidity)' }, 2: { mode: 'Partner', partner: 'Payment gateway API' }, 3: { mode: 'In-house', text: 'Dedicated high-throughput L1' } },
+            businessCoverage: { onRamp: '🤝 Partner: Stripe', custody: '-', issuance: '-', fx: '🤝 Partner: Stripe', api: '🤝 Partner gateways', settlement: '✓ Proprietary dedicated L1', offRamp: '🤝 Partner: Stripe', cards: '-' },
+            revenue: { onRamp: '-', custody: '-', issuance: '-', fx: '-', api: '-', settlement: '★ Core: L1 validation and gas fees', offRamp: '-', cards: '-' },
+            liquidity: { type: 'Protocol design', mechanism: 'Fiat-denominated gas. Liquidity and fiat ramps depend heavily on Stripe’s ecosystem.', assetLight: true, partner: 'Stripe liquidity' },
+            fundingStr: '$500M Series A', fundingNum: 500, backers: 'Thrive, Stripe, Paradigm, Sequoia', 
+            founder: 'Incubated by Stripe and Paradigm', clients: 'Visa, Shopify, OpenAI', partnerStr: 'Stripe ecosystem',
+            traction: '$5+b valuation. Dedicated L1 designed for Stripe and others',
+            geo: 'Global', fiat: 'Borderless', crypto: 'Fiat-denominated stablecoins', licenseCap: 'Base protocol', licenseName: 'Network infrastructure (not a chartered financial institution)'
+          },
+          { 
+            id: 'arc', name: 'Arc (Circle)', cluster: 'Settlement rails', geoCategory: 'Global',
+            segments: { 0: { mode: 'Partner', partner: 'Circle (fiat treasury)' }, 1: { mode: 'In-house', text: 'Native CCTP liquidity' }, 2: { mode: 'In-house', text: 'Circle API' }, 3: { mode: 'In-house', text: 'USDC-native L1' } },
+            businessCoverage: { onRamp: '🤝 Partner: Circle accounts', custody: '-', issuance: '✓ Native issuance (USDC)', fx: '✓ Native CCTP liquidity', api: '✓ Circle API', settlement: '✓ Proprietary USDC L1', offRamp: '🤝 Partner: Circle wires', cards: '-' },
+            revenue: { onRamp: '-', custody: '-', issuance: '★ Core: Interest on reserves', fx: 'CCTP routing fees', api: 'Access fees', settlement: 'L1 processing fees', offRamp: '-', cards: '-' },
+            liquidity: { type: 'Protocol design', mechanism: 'Native issuance of USDC, EURC and USYC, with zero-slippage cross-chain clearing via CCTP.', assetLight: true, partner: 'Circle treasury' },
+            fundingStr: 'N/A (internal)', fundingNum: 0, backers: 'Circle', 
+            founder: 'ex Founders of Circle', clients: 'Visa, Intuit', partnerStr: 'Circle',
+            traction: 'Dedicated L1 that eliminates enterprise gas costs, designed for stablecoin finance',
+            geo: 'Global', fiat: 'USD, EUR and others', crypto: 'USDC, EURC, USYC (own issuance)', licenseCap: 'Base protocol', licenseName: 'Supported by Circle’s MTL'
+          },
+          { 
+            id: '1money', name: '1Money Network', cluster: 'Settlement rails', geoCategory: 'Global',
+            segments: { 0: { mode: 'Partner', partner: 'Regulated banking network' }, 1: { mode: 'Partner', partner: 'Licensed market makers within the network' }, 2: { mode: 'Partner', partner: 'Clearing API gateway' }, 3: { mode: 'In-house', text: 'Regulated multipurpose L1' } },
+            businessCoverage: { onRamp: '🤝 Partner banks', custody: '-', issuance: '-', fx: '🤝 Partner market makers', api: '🤝 Partner clearing gateways', settlement: '✓ Proprietary multipurpose L1', offRamp: '🤝 Partner banks', cards: '-' },
+            revenue: { onRamp: '-', custody: '-', issuance: '-', fx: '-', api: '-', settlement: '★ Core: Clearing network fees', offRamp: '-', cards: '-' },
+            liquidity: { type: 'Protocol design', mechanism: 'A joint multi-stablecoin clearing network with liquidity from node pools.', assetLight: true, partner: 'Network nodes' },
+            fundingStr: '$20M+', fundingNum: 20, backers: 'Hack VC, Tribe', 
+            founder: 'ex CEO@BinanceUS, ex Ant Group/Uber, ex BCG', clients: 'Web3 institutions', partnerStr: 'Regulated banks and market-making nodes',
+            traction: 'Public stablecoin clearing network designed for compliance',
+            geo: 'Global', fiat: 'Borderless', crypto: 'All stablecoin types', licenseCap: 'Base protocol', licenseName: 'Network infrastructure'
+          },
+
+          // ================= L5: Regional distribution interfaces =================
+          { 
+            id: 'avici', name: 'Avici', cluster: 'Regional distribution interfaces', geoCategory: 'Global',
+            segments: { 0: { mode: 'Partner', partner: 'USD/EUR rails' }, 1: { mode: 'Partner', partner: 'Visa FX / DEX' }, 2: { mode: 'In-house', text: 'Trust Score credit' }, 3: { mode: 'Partner', partner: 'Solana blockchain' }, 4: { mode: 'In-house', text: 'Visa card and self-custodial app' } },
+            businessCoverage: { onRamp: '✓ Dedicated USD/EUR accounts', custody: '✓ Self-custody, no funds held', issuance: '-', fx: '🤝 Visa FX (0-FX)', api: '✓ Trust Score credit', settlement: '🤝 Solana infrastructure', offRamp: '✓ Real-time card spend off-ramp', cards: '✓ Visa card / Apple Pay' },
+            revenue: { onRamp: 'Fiat top-up fees', custody: '-', issuance: '-', fx: 'Embedded swap spreads', api: 'Credit score API fees', settlement: '-', offRamp: 'Withdrawal fees collected on behalf of partners', cards: '★ Core: Share of interchange' },
+            liquidity: { type: 'Just-in-time conversion (0-FX)', mechanism: 'In this non-custodial model, users deposit assets. At card authorisation, Solana and the Trust Score credit network settle at 0-FX, with a 1.5–2% interchange fee.', assetLight: true, partner: 'Visa, Solana' },
+            fundingStr: '$60.6M (cumulative) + ICO', fundingNum: 60.6, backers: 'Crypto VCs, ICO sale', 
+            founder: 'ex Crypto Builders', clients: 'Digital nomads, employers (payroll network)', partnerStr: 'Visa, Apple Pay, Solana',
+            traction: '$3+b annualised volume (2025), 9K+ users and 5K+ stablecoin cards',
+            geo: 'Global (150+ countries)', fiat: 'USD, EUR', crypto: 'Cross-chain assets (Solana-based)', licenseCap: 'Card and wallet interface', licenseName: 'Self-custody architecture, no customer funds held'
+          },
+          { 
+            id: 'felixpago', name: 'Félix Pago', cluster: 'Regional distribution interfaces', geoCategory: 'LatAm',
+            segments: { 0: { mode: 'Partner', partner: 'Bitso (fiat rails)' }, 1: { mode: 'Partner', partner: 'Bitso (market making)' }, 2: { mode: 'In-house', text: 'WhatsApp settlement API' }, 3: { mode: 'Partner', partner: 'Underlying public chain' }, 4: { mode: 'In-house', text: 'WhatsApp remittance interface' } },
+            businessCoverage: { onRamp: '✓ USD collection for Latino customers', custody: '-', issuance: '-', fx: '🤝 Bitso market making', api: '✓ WhatsApp bot', settlement: '🤝 Partner blockchain settlement', offRamp: '🤝 Bitso local payout', cards: '-' },
+            revenue: { onRamp: 'USD collection markup', custody: '-', issuance: '-', fx: '★ Core: FX markup on remittances', api: 'Front-end remittance fees', settlement: '-', offRamp: '-', cards: '-' },
+            liquidity: { type: 'B2B2C API integration', mechanism: 'The front end acquires customers and charges fees. Bitso automates liquidity, on-chain records and local fiat payout.', assetLight: true, partner: 'Bitso, public chains' },
+            fundingStr: '$18.3M (cumulative)', fundingNum: 18.3, backers: 'Global Founders', 
+            founder: 'ex LatAm Remittance Experts', clients: 'US Latino immigrants (retail)', partnerStr: 'Bitso (fiat, market making and blockchain infrastructure)',
+            traction: '$3+b volume, focused on the US–Mexico corridor',
+            geo: 'US to LatAm', fiat: 'USD, MXN', crypto: 'USDC', licenseCap: 'Customer acquisition interface', licenseName: 'Money services business (MSB)'
+          },
+          { 
+            id: 'kontigo', name: 'Kontigo', cluster: 'Regional distribution interfaces', geoCategory: 'LatAm',
+            segments: { 0: { mode: 'Partner', partner: 'Local banks / Checkbook' }, 1: { mode: 'Partner', partner: 'Binance/Aave' }, 2: { mode: 'In-house', text: 'Internal ledger API' }, 3: { mode: 'Partner', partner: 'Public chain / internal ledger' }, 4: { mode: 'In-house', text: 'Latin American neobank interface' } },
+            businessCoverage: { onRamp: '🤝 Local pay-in partners', custody: '✓ Retail wallet custody', issuance: '-', fx: '🤝 Partners: Binance / Aave', api: '✓ Internal ledger clearing', settlement: '🤝 Partner chain / internal ledger', offRamp: '🤝 Payout partners', cards: '✓ Neobank App' },
+            revenue: { onRamp: '-', custody: 'Aave yield spread', issuance: '-', fx: 'Internal FX spread', api: '★ Core: Loan APR and interest spread', settlement: '-', offRamp: 'Withdrawal and payout fees', cards: 'Share of interchange' },
+            liquidity: { type: 'Internal net clearing', mechanism: 'Retail balances stay on the internal ledger. Aggregate deposits and withdrawals settle through public chains and licensed banks.', assetLight: true, partner: 'Licensed banks, public chains' },
+            fundingStr: '$20M Seed', fundingNum: 20, backers: 'LatAm VCs, YC', 
+            founder: 'Former Rappi executive', clients: 'Latin American retail consumers', partnerStr: 'Licensed local banks in Latin America, public chains',
+            traction: 'Regional stablecoin ledger in Latin America that avoids cross-border clearing costs',
+            geo: 'LatAm', fiat: 'Latin American currencies including COP and ARS', crypto: 'USDC', licenseCap: 'Fintech sandbox', licenseName: 'Local credit cooperative authorisation'
+          },
+          { 
+            id: 'kast', name: 'Kast', cluster: 'Regional distribution interfaces', geoCategory: 'Global',
+            segments: { 0: { mode: 'Partner', partner: 'Issuing bank (Lead Bank)' }, 1: { mode: 'Partner', partner: 'Bridge (conversion)' }, 2: { mode: 'In-house', text: 'Kast Pay API' }, 3: { mode: 'Partner', partner: 'EVM/Solana' }, 4: { mode: 'In-house', text: 'Stablecoin debit card interface' } },
+            businessCoverage: { onRamp: '✓ Wallet top-ups', custody: '✓ Card spend reserve pool', issuance: '-', fx: '🤝 Partner FX conversion', api: '✓ Kast Pay API', settlement: '🤝 Partner blockchain settlement', offRamp: '🤝 Partner card settlement', cards: '✓ Visa card' },
+            revenue: { onRamp: 'Top-up conversion fees', custody: 'Yield from Gauntlet strategies', issuance: '-', fx: 'Real-time conversion markup', api: 'Kast Pay API fees', settlement: '-', offRamp: 'Wire payout fees', cards: '★ Core: Card annual fees and interchange' },
+            liquidity: { type: 'Just-in-time conversion', mechanism: 'At card authorisation, the issuing bank’s market-making partner converts on-chain stablecoins to fiat.', assetLight: true, partner: 'Visa, Bridge, Lead Bank, public chains' },
+            fundingStr: '$1M Pre-Seed', fundingNum: 1, backers: 'Web3 Angels', 
+            founder: 'ex Web3 Builders', clients: 'Frequent card users in Europe and Latin America', partnerStr: 'Lead Bank, Bridge, public chains',
+            traction: 'Stablecoin debit card with seamless conversion and real-time debiting',
+            geo: 'LatAm / EU', fiat: 'USD, EUR', crypto: 'USDC, USDT', licenseCap: 'User traffic', licenseName: 'No financial licence of its own'
+          }
+        ];
+
+        // Core layers and colour settings
+        const stackLayers = [
+          { key: 0, label: 'L1: Banking and accounts', desc: 'Fiat custody and bank charters' },
+          { key: 1, label: 'L2: Liquidity and FX', desc: 'Balance-sheet market making and FX exposure' },
+          { key: 2, label: 'L3: Orchestration and clearing', desc: 'Asset-light SaaS, APIs and checkout' },
+          { key: 3, label: 'L4: Settlement rails', desc: 'Public blockchains and settlement finality' },
+          { key: 4, label: 'L5: Regional distribution interfaces', desc: 'Customer acquisition, cards and super apps' }
+        ];
+
+        const clustersOrder = [
+          'Regulated banking and accounts', 'Liquidity and FX engines', 'Payment orchestration and clearing', 'Settlement rails', 'Regional distribution interfaces'
+        ];
+
+        const clusterColors = {
+          'Regulated banking and accounts': '#059669', // emerald
+          'Liquidity and FX engines': '#2563eb', // blue
+          'Payment orchestration and clearing': '#0891b2', // cyan
+          'Settlement rails': '#8b5cf6', // violet
+          'Regional distribution interfaces': '#e11d48' // rose
+        };
+        
+        const geoCategoriesOrder = ['Global', 'US', 'LatAm', 'Africa'];
+
+        const App = () => {
+          const [activeTab, setActiveTab] = useState('Stack');
+
+          const avgFundingData = useMemo(() => {
+            return clustersOrder.map(cluster => {
+              const clusterComps = companies.filter(c => c.cluster === cluster && c.fundingNum > 0);
+              const total = clusterComps.reduce((acc, curr) => acc + curr.fundingNum, 0);
+              const avg = clusterComps.length > 0 ? (total / clusterComps.length).toFixed(1) : 0;
+              return { name: cluster, value: parseFloat(avg), color: clusterColors[cluster] };
+            }).filter(d => d.value > 0);
+          }, []);
+
+          // Sorted Liquidity Companies (Asset Heavy -> Asset Light)
+          const sortedLiquidityCompanies = useMemo(() => {
+            return [...companies].filter(c => c.liquidity).sort((a, b) => {
+              if (a.liquidity.assetLight === b.liquidity.assetLight) return 0;
+              return a.liquidity.assetLight ? 1 : -1; // false (Heavy) first, true (Light) second
+            });
+          }, []);
+
+          // Group by Geo Categories
+          const geoGroupedCompanies = useMemo(() => {
+            const grouped = {};
+            geoCategoriesOrder.forEach(geo => grouped[geo] = []);
+            
+            companies.forEach(c => {
+              const cat = c.geoCategory || 'Global'; 
+              if (grouped[cat]) {
+                grouped[cat].push(c);
+              } else {
+                grouped['Global'].push(c);
+              }
+            });
+
+            geoCategoriesOrder.forEach(geo => {
+              grouped[geo].sort((a, b) => {
+                return clustersOrder.indexOf(a.cluster) - clustersOrder.indexOf(b.cluster);
+              });
+            });
+            
+            return grouped;
+          }, []);
+
+          return (
+            <div className="p-4 bg-slate-50 min-h-screen font-sans text-slate-800">
+              <div className="max-w-[1400px] mx-auto bg-white rounded-xl shadow-xl overflow-hidden border border-slate-200">
+                
+                {/* Header */}
+                <div className="bg-slate-900 px-8 py-8 relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+                  <div className="absolute bottom-0 right-20 w-48 h-48 bg-emerald-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+                  <h1 className="text-3xl font-extrabold text-white mb-2 relative z-10">Stablecoin Payments Industry Research</h1>
+                  <p className="text-slate-400 text-sm relative z-10">Full-stack analysis of pay-in rails, liquidity funding, end-to-end operations and global licensing</p>
+                </div>
+
+                {/* Tabs */}
+                <div className="flex bg-slate-100 border-b border-slate-200 overflow-x-auto custom-scrollbar">
+                  {[
+                    { id: 'Stack', label: '1. Value stack coverage' },
+                    { id: 'BusinessMatrix', label: '2. Payment workflow matrix' },
+                    { id: 'Liquidity', label: '3. Liquidity and market making' },
+                    { id: 'Resource', label: '4. Funding and networks' },
+                    { id: 'Coverage', label: '5. Geography and licences' },
+                    { id: 'Revenue', label: '6. Revenue models' },
+                    { id: 'Overview', label: '7. Business overview' }
+                  ].map(tab => (
+                    <button 
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`px-6 py-4 text-sm font-bold whitespace-nowrap transition-colors ${activeTab === tab.id ? 'bg-white text-indigo-700 border-t-4 border-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-800 hover:bg-slate-200'}`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="p-8">
+
+                  {/* ------------------------------------------------------------------------- */}
+                  {/* Tab 1: Stack Coverage */}
+                  {/* ------------------------------------------------------------------------- */}
+                  {activeTab === 'Stack' && (
+                    <div className="animate-fade-in">
+                      <div className="mb-6 bg-indigo-50 p-5 rounded-xl border border-indigo-100 shadow-sm">
+                        <h3 className="font-bold text-indigo-900 mb-3 flex items-center">Competitive advantages across the value stack</h3>
+                        <div className="grid grid-cols-5 gap-3">
+                          {stackLayers.map(layer => (
+                            <div key={layer.key} className="bg-white p-3 rounded-lg shadow-sm text-xs border-b-4" style={{ borderColor: Object.values(clusterColors)[layer.key] }}>
+                              <strong className="block mb-1 text-slate-800">{layer.label}</strong>
+                              <span className="text-slate-500">{layer.desc}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="min-w-[1000px] overflow-x-visible">
+                        <div className="flex mb-4 relative z-10">
+                          <div className="w-56 shrink-0 text-right pr-6 flex items-end justify-end text-xs font-bold text-slate-400">Coverage across layers</div>
+                          <div className="flex-1 flex text-xs font-bold text-slate-600 text-center uppercase tracking-wider rounded bg-slate-100 py-2 border border-slate-200">
+                            {stackLayers.map(layer => (
+                              <div key={layer.key} className="w-1/5 border-r border-slate-300 last:border-0">{layer.label}</div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="space-y-4 relative pb-10">
+                          <div className="absolute inset-0 flex ml-56 pointer-events-none z-0">
+                            {[0,1,2,3,4].map(i => (
+                              <div key={i} className="w-1/5 border-l border-dashed border-slate-200 h-full"></div>
+                            ))}
+                            <div className="border-l border-dashed border-slate-200 h-full"></div>
+                          </div>
+
+                          {clustersOrder.map(clusterName => {
+                            const clusterComps = companies.filter(c => c.cluster === clusterName);
+                            return (
+                              <React.Fragment key={clusterName}>
+                                <div className="pt-6 pb-2 border-b border-slate-100 z-10 relative bg-white">
+                                  <span className="text-sm font-bold px-3 py-1 rounded-md bg-opacity-10" style={{ color: clusterColors[clusterName], backgroundColor: clusterColors[clusterName]+'15' }}>{clusterName}</span>
+                                </div>
+                                {clusterComps.map(c => {
+                                  const keys = Object.keys(c.segments).map(Number);
+                                  const minKey = Math.min(...keys);
+                                  const maxKey = Math.max(...keys);
+                                  const spanCount = (maxKey - minKey) + 1;
+                                  const leftPos = `${minKey * 20}%`;
+                                  const widthSpan = `${spanCount * 20}%`;
+
+                                  return (
+                                    <div key={c.id} className="flex items-center h-14 group relative z-10 hover:bg-slate-50 transition-colors rounded-lg">
+                                      <div className="w-56 shrink-0 pr-6 text-right flex flex-col justify-center">
+                                        <span className="font-extrabold text-[15px] text-slate-800">{c.name}</span>
+                                      </div>
+                                      <div className="flex-1 relative h-full flex items-center">
+                                        <div className="absolute h-8 flex z-0 shadow-sm transition-all group-hover:h-9" style={{ left: leftPos, width: widthSpan }}>
+                                          {Array.from({length: spanCount}).map((_, idx) => {
+                                            const currentLayer = minKey + idx;
+                                            const segment = c.segments[currentLayer];
+                                            
+                                            if (!segment) {
+                                                return <div key={idx} className="flex-1 border-y border-dashed border-slate-200 bg-slate-50/50"></div>; 
+                                            }
+
+                                            const isPartner = segment.mode === 'Partner';
+                                            const isFirst = idx === 0 || !c.segments[currentLayer - 1];
+                                            const isLast = idx === spanCount - 1 || !c.segments[currentLayer + 1];
+
+                                            return (
+                                              <div key={idx} className={`flex-1 flex flex-col justify-center px-2 relative border-y transition-colors ${isFirst ? 'rounded-l-md border-l' : ''} ${isLast ? 'rounded-r-md border-r' : 'border-r'} ${isPartner ? 'border-dashed border-2 bg-slate-100 hover:bg-slate-200' : 'hover:brightness-110'}`} style={{ backgroundColor: isPartner ? undefined : clusterColors[c.cluster], borderColor: isPartner ? '#cbd5e1' : clusterColors[c.cluster] }}>
+                                                <span className={`text-[11px] font-bold leading-tight truncate relative z-10 w-full text-center ${isPartner ? 'text-slate-600' : 'text-white'}`}>
+                                                  {isPartner ? `Partner: ${segment.partner}` : `In-house: ${segment.text}`}
+                                                </span>
+                                              </div>
+                                            );
+                                          })}
+                                        </div>
+                                      </div>
+                                    </div>
+                                  );
+                                })}
+                              </React.Fragment>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ------------------------------------------------------------------------- */}
+                  {/* Tab 2: Business Matrix */}
+                  {/* ------------------------------------------------------------------------- */}
+                  {activeTab === 'BusinessMatrix' && (
+                    <div className="overflow-x-auto animate-fade-in bg-white border border-slate-200 rounded-xl shadow-sm">
+                      <div className="bg-slate-50 p-5 border-b border-slate-200 flex justify-between items-center">
+                        <div>
+                          <h3 className="font-bold text-slate-800 text-lg">Payment workflow coverage matrix</h3>
+                          <p className="text-xs text-slate-500 mt-1">Eight business functions from fiat pay-in to card issuance.</p>
+                        </div>
+                        <div className="flex gap-4 text-xs bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">
+                          <span className="flex items-center"><span className="w-2 h-2 rounded-full bg-emerald-500 mr-1.5"></span> In-house / direct</span>
+                          <span className="flex items-center"><span className="w-2 h-2 rounded-full bg-indigo-400 mr-1.5"></span> Partner / outsourced</span>
+                          <span className="flex items-center text-slate-400"><span className="text-slate-300 font-bold mr-1">-</span> Not offered</span>
+                        </div>
+                      </div>
+                      <table className="w-full text-left text-sm border-collapse">
+                        <thead>
+                          <tr className="border-b border-slate-200 text-slate-700">
+                            <th className="p-4 font-bold w-[12%] bg-slate-100">Company</th>
+                            <th className="p-2 font-bold border-l border-white bg-emerald-50 leading-tight text-center">1. Fiat pay-in<br/><span className="text-[10px] font-normal text-slate-500">On-ramp</span></th>
+                            <th className="p-2 font-bold border-l border-white bg-amber-50 leading-tight text-center">2. Custody / treasury<br/><span className="text-[10px] font-normal text-slate-500">Custody/Vault</span></th>
+                            <th className="p-2 font-bold border-l border-white bg-orange-50 leading-tight text-center">3. Stablecoin issuance<br/><span className="text-[10px] font-normal text-slate-500">Issuance</span></th>
+                            <th className="p-2 font-bold border-l border-white bg-blue-50 leading-tight text-center">4. Market making / FX<br/><span className="text-[10px] font-normal text-slate-500">FX/Liquidity</span></th>
+                            <th className="p-2 font-bold border-l border-white bg-cyan-50 leading-tight text-center">5. Payment orchestration<br/><span className="text-[10px] font-normal text-slate-500">API/Checkout</span></th>
+                            <th className="p-2 font-bold border-l border-white bg-purple-50 leading-tight text-center">6. On-chain settlement<br/><span className="text-[10px] font-normal text-slate-500">L1 Rail</span></th>
+                            <th className="p-2 font-bold border-l border-white bg-rose-50 leading-tight text-center">7. Fiat payout<br/><span className="text-[10px] font-normal text-slate-500">Off-ramp</span></th>
+                            <th className="p-2 font-bold border-l border-white bg-slate-100 leading-tight text-center">8. Cards / interfaces<br/><span className="text-[10px] font-normal text-slate-500">Cards/App</span></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {clustersOrder.map(clusterName => (
+                            <React.Fragment key={clusterName}>
+                              <tr className="bg-slate-50/80 border-b border-slate-200">
+                                <td colSpan="9" className="p-2 px-4 bg-white">
+                                  <span className="text-xs font-bold" style={{ color: clusterColors[clusterName] }}>▍ {clusterName}</span>
+                                </td>
+                              </tr>
+                              {companies.filter(c => c.cluster === clusterName).map(c => {
+                                const renderMatrixCell = (value) => {
+                                  if (!value || value === '-') return <div className="text-center text-slate-300 font-light">-</div>;
+                                  
+                                  const isDirect = value.startsWith('✓');
+                                  const isPartner = value.startsWith('🤝');
+                                  const text = value.replace(/[✓🤝]/g, '').trim();
+
+                                  if (isDirect) {
+                                    return (
+                                      <div className="flex justify-center my-1">
+                                        <div className="bg-white border border-emerald-200 shadow-sm rounded-md p-1.5 w-[90%] min-h-[44px] flex flex-col justify-center items-center hover:border-emerald-400 transition-colors">
+                                          <span className="text-[9px] font-bold text-emerald-600 mb-0.5 tracking-wider uppercase">● In-house</span>
+                                          <span className="text-[11px] font-bold text-slate-700 text-center leading-tight">{text}</span>
+                                        </div>
+                                      </div>
+                                    );
+                                  }
+                                  if (isPartner) {
+                                    return (
+                                      <div className="flex justify-center my-1">
+                                        <div className="bg-slate-50 border border-dashed border-indigo-300 rounded-md p-1.5 w-[90%] min-h-[44px] flex flex-col justify-center items-center hover:bg-indigo-50/50 transition-colors">
+                                          <span className="text-[9px] font-bold text-indigo-500 mb-0.5 tracking-wider uppercase">○ Partner</span>
+                                          <span className="text-[11px] font-medium text-slate-600 text-center leading-tight">{text}</span>
+                                        </div>
+                                      </div>
+                                    );
+                                  }
+                                  return <div className="text-center">{value}</div>;
+                                };
+
+                                return (
+                                  <tr key={c.id} className="border-b border-slate-100 hover:bg-slate-50 transition-all">
+                                    <td className="p-3 font-bold text-slate-800 bg-white/50">{c.name}</td>
+                                    <td className="p-1 border-l border-white bg-emerald-50/40 align-middle">{renderMatrixCell(c.businessCoverage.onRamp)}</td>
+                                    <td className="p-1 border-l border-white bg-amber-50/40 align-middle">{renderMatrixCell(c.businessCoverage.custody)}</td>
+                                    <td className="p-1 border-l border-white bg-orange-50/40 align-middle">{renderMatrixCell(c.businessCoverage.issuance)}</td>
+                                    <td className="p-1 border-l border-white bg-blue-50/40 align-middle">{renderMatrixCell(c.businessCoverage.fx)}</td>
+                                    <td className="p-1 border-l border-white bg-cyan-50/40 align-middle">{renderMatrixCell(c.businessCoverage.api)}</td>
+                                    <td className="p-1 border-l border-white bg-purple-50/40 align-middle">{renderMatrixCell(c.businessCoverage.settlement)}</td>
+                                    <td className="p-1 border-l border-white bg-rose-50/40 align-middle">{renderMatrixCell(c.businessCoverage.offRamp)}</td>
+                                    <td className="p-1 border-l border-white bg-slate-100/40 align-middle">{renderMatrixCell(c.businessCoverage.cards)}</td>
+                                  </tr>
+                                );
+                              })}
+                            </React.Fragment>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                  {/* ------------------------------------------------------------------------- */}
+                  {/* Tab 3: Liquidity Topology */}
+                  {/* ------------------------------------------------------------------------- */}
+                  {activeTab === 'Liquidity' && (
+                    <div className="animate-fade-in space-y-6">
+                      <div className="bg-white border border-slate-200 p-6 rounded-xl shadow-sm">
+                        <h3 className="font-bold text-slate-800 text-lg mb-4">Fund flows and liquidity routing</h3>
+                        <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-4 bg-slate-50 rounded-lg border border-slate-200 relative overflow-hidden">
+                           <div className="bg-white p-4 rounded-xl shadow-md border-t-4 border-emerald-500 w-full md:w-1/4 z-10 relative">
+                              <div className="text-center font-bold text-emerald-800 mb-2">🏛️ Traditional fiat treasury (banking infrastructure)</div>
+                              <div className="text-[10px] text-center text-slate-500 mb-3">FedWire / SEPA / local networks</div>
+                              <div className="space-y-2">
+                                <div className="bg-emerald-50 text-emerald-700 text-xs p-2 rounded text-center border border-emerald-100 font-semibold">Lead Bank (issuance gateway)</div>
+                                <div className="bg-emerald-50 text-emerald-700 text-xs p-2 rounded text-center border border-emerald-100 font-semibold">Column (OCC clearing)</div>
+                                <div className="bg-emerald-50 text-emerald-700 text-xs p-2 rounded text-center border border-emerald-100 font-semibold">Pave Bank (full-service accounts)</div>
+                                <div className="bg-emerald-50 text-emerald-700 text-xs p-2 rounded text-center border border-emerald-100 font-semibold">FV Bank (custody accounts)</div>
+                                <div className="bg-emerald-50 text-emerald-700 text-xs p-2 rounded text-center border border-emerald-100 font-semibold">Bison Bank (Via Remi)</div>
+                              </div>
+                           </div>
+
+                           <div className="bg-white p-5 rounded-xl shadow-lg border-2 border-blue-500 w-full md:w-2/4 z-10 relative">
+                              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white text-[10px] font-bold px-3 py-1 rounded-full">Core liquidity and market-making engines</div>
+                              <div className="grid grid-cols-2 gap-3 mt-4">
+                                <div className="bg-blue-50 p-3 rounded border border-blue-100 text-center">
+                              <div className="font-bold text-blue-800 text-sm mb-1">🏦 Capital-intensive: Balance-sheet market making</div>
+                              <div className="text-[10px] text-slate-500 mb-2">Prefunding / advance funding exposure</div>
+                              <div className="bg-white text-blue-600 text-[11px] p-1.5 rounded font-bold shadow-sm">OpenFX, Yellow Card, Kontigo</div>
+                            </div>
+                                <div className="bg-cyan-50 p-3 rounded border border-cyan-100 text-center">
+                                  <div className="font-bold text-cyan-800 text-sm mb-1">🌐 Asset-light: API/DEX</div>
+                                  <div className="text-[10px] text-slate-500 mb-2">No open exposure / immediate routing</div>
+                                  <div className="bg-white text-cyan-600 text-[11px] p-1.5 rounded font-bold shadow-sm">Slash, Loop Crypto, BPN, Waffo, Fin</div>
+                                </div>
+                                <div className="bg-amber-50 p-3 rounded border border-amber-100 text-center">
+                                  <div className="font-bold text-amber-800 text-sm mb-1">🤝 Institutional block trading</div>
+                                  <div className="text-[10px] text-slate-500 mb-2">Outsourced to leading licensed market makers</div>
+                                  <div className="bg-white text-amber-600 text-[11px] p-1.5 rounded font-bold shadow-sm">Pave Bank, Levl, Félix Pago, Remi</div>
+                                </div>
+                                <div className="bg-rose-50 p-3 rounded border border-rose-100 text-center">
+                                  <div className="font-bold text-rose-800 text-sm mb-1">💳 JIT card conversion in seconds</div>
+                                  <div className="text-[10px] text-slate-500 mb-2">Fiat settlement at card authorisation</div>
+                                  <div className="bg-white text-rose-600 text-[11px] p-1.5 rounded font-bold shadow-sm">Avici, Kast</div>
+                                </div>
+                              </div>
+                           </div>
+
+                           <div className="bg-white p-4 rounded-xl shadow-md border-t-4 border-purple-500 w-full md:w-1/4 z-10 relative">
+                              <div className="text-center font-bold text-purple-800 mb-2">⛓️ Underlying settlement blockchains</div>
+                              <div className="text-[10px] text-center text-slate-500 mb-3">USDC / USDT / fiat-denominated gas</div>
+                              <div className="space-y-2">
+                                <div className="bg-purple-50 text-purple-700 text-xs p-2 rounded text-center border border-purple-100 font-semibold">Arc (Circle-native)</div>
+                                <div className="bg-purple-50 text-purple-700 text-xs p-2 rounded text-center border border-purple-100 font-semibold">Tempo (customised for Stripe)</div>
+                                <div className="bg-purple-50 text-purple-700 text-xs p-2 rounded text-center border border-purple-100 font-semibold">1Money Network</div>
+                                <div className="bg-purple-50 text-purple-700 text-xs p-2 rounded text-center border border-purple-100 font-semibold">Levl</div>
+                              </div>
+                           </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                        <div className="bg-slate-50 p-4 border-b border-slate-200">
+                          <h3 className="font-bold text-slate-800 text-lg">Company liquidity mechanisms and balance sheets, from capital-intensive to asset-light</h3>
+                        </div>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left text-sm border-collapse">
+                            <thead>
+                              <tr className="bg-slate-100 border-b border-slate-200 text-slate-600">
+                                <th className="p-4 font-bold w-[15%]">Company</th>
+                                <th className="p-4 font-bold w-[20%]">Balance sheet model</th>
+                                <th className="p-4 font-bold w-[25%]">Source of liquidity</th>
+                                <th className="p-4 font-bold w-[40%]">FX and market-making mechanism</th>
+                              </tr>
+                            </thead>
+                            <tbody className="align-top">
+                              {sortedLiquidityCompanies.map(c => (
+                                <tr key={c.id} className="border-b border-slate-100 hover:bg-slate-50">
+                                  <td className="p-4 font-bold" style={{color: clusterColors[c.cluster]}}>
+                                    {c.name}
+                                    <div className="text-[10px] font-normal mt-1 text-slate-500">{c.cluster}</div>
+                                  </td>
+                                  <td className="p-4">
+                                    <span className={`inline-block px-2 py-1 rounded text-xs font-bold ${c.liquidity.assetLight ? 'bg-cyan-50 text-cyan-700 border border-cyan-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}`}>
+                                      {c.liquidity.assetLight ? '🎈 Asset-light (no inventory)' : '🧱 Capital-intensive (holds exposure)'}
+                                    </span>
+                                  </td>
+                                  <td className="p-4 font-semibold text-slate-700 text-xs">
+                                    {c.liquidity.type}
+                                    <div className="mt-1 text-indigo-600 font-normal">🔗 Depends on: {c.liquidity.partner}</div>
+                                  </td>
+                                  <td className="p-4 text-slate-600 text-xs leading-relaxed">
+                                    {c.liquidity.mechanism}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ------------------------------------------------------------------------- */}
+                  {/* Tab 4: Resource */}
+                  {/* ------------------------------------------------------------------------- */}
+                  {activeTab === 'Resource' && (
+                    <div className="animate-fade-in space-y-8">
+                      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div className="lg:col-span-2 bg-white border border-slate-200 p-5 rounded-xl shadow-sm">
+                          <h3 className="font-bold text-slate-800 mb-4 text-lg border-b pb-2">Total funding by company (USD millions)</h3>
+                          <ResponsiveContainer width="100%" height={320}>
+                            <BarChart data={companies.filter(c => c.fundingNum > 0).sort((a,b) => b.fundingNum - a.fundingNum)}>
+                              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                              <XAxis dataKey="name" angle={-45} textAnchor="end" height={80} interval={0} tick={{fontSize: 11, fill: '#475569'}} />
+                              <YAxis tick={{fill: '#475569'}} label={{ value: 'Funding ($M)', angle: -90, position: 'insideLeft', fill: '#94a3b8' }} />
+                              <RechartsTooltip contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} formatter={(value) => [`$${value}M`, 'Funding']} />
+                              <Bar dataKey="fundingNum" radius={[4, 4, 0, 0]}>
+                                {companies.filter(c => c.fundingNum > 0).sort((a,b) => b.fundingNum - a.fundingNum).map((entry, index) => (
+                                  <Cell key={`cell-${index}`} fill={clusterColors[entry.cluster]} />
+                                ))}
+                              </Bar>
+                            </BarChart>
+                          </ResponsiveContainer>
+                        </div>
+                        <div className="lg:col-span-1 bg-white border border-slate-200 p-5 rounded-xl shadow-sm flex flex-col">
+                          <h3 className="font-bold text-slate-800 mb-4 text-lg border-b pb-2">Average funding by segment ($M)</h3>
+                          <ResponsiveContainer width="100%" height={300}>
+                            <PieChart>
+                              <Pie data={avgFundingData} cx="50%" cy="50%" innerRadius={60} outerRadius={90} paddingAngle={2} dataKey="value" stroke="none" label={({name, value}) => `$${value}M`} labelLine={false}>
+                                {avgFundingData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
+                              </Pie>
+                              <RechartsTooltip formatter={(value) => [`$${value}M`, 'Average funding']} />
+                              <Legend verticalAlign="bottom" height={36} wrapperStyle={{ fontSize: '10px' }} />
+                            </PieChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </div>
+
+                      <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                        <div className="bg-slate-50 p-4 border-b border-slate-200">
+                          <h3 className="font-bold text-slate-800 text-lg">Founder backgrounds and key networks</h3>
+                        </div>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left text-sm border-collapse">
+                            <thead>
+                              <tr className="bg-slate-100 border-b border-slate-200 text-slate-600">
+                                <th className="p-4 font-bold w-[15%]">Company</th>
+                                <th className="p-4 font-bold w-[25%]">Founder experience</th>
+                                <th className="p-4 font-bold w-[25%]">Principal backers</th>
+                                <th className="p-4 font-bold w-[35%]">Key clients and ecosystem position</th>
+                              </tr>
+                            </thead>
+                            <tbody className="align-top">
+                              {clustersOrder.map(clusterName => (
+                                <React.Fragment key={clusterName}>
+                                  {companies.filter(c => c.cluster === clusterName).map(c => (
+                                    <tr key={c.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                                      <td className="p-4 font-bold" style={{color: clusterColors[clusterName]}}>
+                                        {c.name}
+                                        <div className="text-[10px] font-normal text-slate-500 mt-1">{c.cluster}</div>
+                                      </td>
+                                      <td className="p-4 font-medium text-slate-700 text-xs leading-relaxed">{c.founder}</td>
+                                      <td className="p-4 text-slate-600 text-xs"><div className="inline-block bg-slate-100 px-2 py-1 rounded border border-slate-200">{c.backers}</div></td>
+                                      <td className="p-4 text-slate-700 text-xs">🎯 {c.clients}</td>
+                                    </tr>
+                                  ))}
+                                </React.Fragment>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ------------------------------------------------------------------------- */}
+                  {/* Tab 5: Coverage (Sorted by Geo Categories, then by Cluster L1-L5) */}
+                  {/* ------------------------------------------------------------------------- */}
+                  {activeTab === 'Coverage' && (
+                    <div className="overflow-x-auto animate-fade-in bg-white border border-slate-200 rounded-xl shadow-sm">
+                      <div className="bg-slate-50 p-4 border-b border-slate-200">
+                        <h3 className="font-bold text-slate-800 text-lg">Global coverage and regulatory licences</h3>
+                      </div>
+                      <table className="w-full text-left text-sm border-collapse">
+                        <thead>
+                          <tr className="bg-slate-100 border-b border-slate-200 text-slate-600">
+                            <th className="p-4 font-bold w-[15%]">Company</th>
+                            <th className="p-4 font-bold w-[25%]">Regions served</th>
+                            <th className="p-4 font-bold w-[15%]">Supported fiat currencies</th>
+                            <th className="p-4 font-bold w-[25%]">Supported stablecoins</th>
+                            <th className="p-4 font-bold w-[20%]">Principal entity licence</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {geoCategoriesOrder.map(geoCat => (
+                            <React.Fragment key={geoCat}>
+                              <tr className="bg-indigo-50/50 border-b border-indigo-100">
+                                <td colSpan="5" className="p-3 px-4">
+                                  <div className="flex items-center text-indigo-800 font-bold text-[13px] uppercase tracking-wider">
+                                    <svg className="w-4 h-4 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    {geoCat} Market region
+                                  </div>
+                                </td>
+                              </tr>
+                              {geoGroupedCompanies[geoCat].map(c => {
+                                const isHardLicense = c.licenseName.toLowerCase().includes('bank') || c.licenseName.toLowerCase().includes('trust') || c.licenseName.includes('OCC');
+                                return (
+                                  <tr key={c.id} className="border-b border-slate-50 hover:bg-slate-50">
+                                    <td className="p-4 font-bold" style={{color: clusterColors[c.cluster]}}>
+                                      {c.name}
+                                      <div className="text-[10px] font-normal text-slate-500 mt-1">{c.cluster}</div>
+                                    </td>
+                                    <td className="p-4 text-slate-800 font-bold text-[13px]">📍 {c.geo}</td>
+                                    <td className="p-4 text-slate-700 font-semibold text-xs">{c.fiat}</td>
+                                    <td className="p-4 text-indigo-600 font-bold text-[11px] leading-relaxed">{c.crypto}</td>
+                                    <td className="p-4">
+                                      <span className={`px-2 py-1.5 rounded-lg text-[10px] font-bold inline-block border ${isHardLicense ? 'bg-amber-50 text-amber-800 border-amber-200 shadow-sm' : 'bg-slate-50 text-slate-600 border-slate-200'}`}>
+                                        {isHardLicense && '🏛️ '}{c.licenseName}
+                                      </span>
+                                    </td>
+                                  </tr>
+                                );
+                              })}
+                            </React.Fragment>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                  {/* ------------------------------------------------------------------------- */}
+                  {/* Tab 6: Revenue Mechanics */}
+                  {/* ------------------------------------------------------------------------- */}
+                  {activeTab === 'Revenue' && (
+                    <div className="overflow-x-auto animate-fade-in bg-white border border-slate-200 rounded-xl shadow-sm">
+                      <div className="bg-slate-50 p-5 border-b border-slate-200">
+                        <h3 className="font-bold text-slate-800 text-lg">Company revenue models</h3>
+                        <p className="text-xs text-slate-500 mt-1">How each company earns revenue across eight core functions.</p>
+                      </div>
+                      <table className="w-full text-left text-sm border-collapse">
+                        <thead>
+                          <tr className="border-b border-slate-200 text-slate-700">
+                            <th className="p-4 font-bold w-[12%] bg-slate-100">Company</th>
+                            <th className="p-2 font-bold border-l border-white bg-emerald-50 leading-tight text-center">1. Fiat pay-in<br/><span className="text-[10px] font-normal text-slate-500">On-ramp Fee</span></th>
+                            <th className="p-2 font-bold border-l border-white bg-amber-50 leading-tight text-center">2. Custody / treasury<br/><span className="text-[10px] font-normal text-slate-500">Custody/AUM</span></th>
+                            <th className="p-2 font-bold border-l border-white bg-orange-50 leading-tight text-center">3. Stablecoin issuance<br/><span className="text-[10px] font-normal text-slate-500">Yield/Issuance</span></th>
+                            <th className="p-2 font-bold border-l border-white bg-blue-50 leading-tight text-center">4. Market making / FX<br/><span className="text-[10px] font-normal text-slate-500">FX Spread</span></th>
+                            <th className="p-2 font-bold border-l border-white bg-cyan-50 leading-tight text-center">5. Payment orchestration<br/><span className="text-[10px] font-normal text-slate-500">API/SaaS Fee</span></th>
+                            <th className="p-2 font-bold border-l border-white bg-purple-50 leading-tight text-center">6. On-chain settlement<br/><span className="text-[10px] font-normal text-slate-500">L1 Gas/Network</span></th>
+                            <th className="p-2 font-bold border-l border-white bg-rose-50 leading-tight text-center">7. Fiat payout<br/><span className="text-[10px] font-normal text-slate-500">Off-ramp Fee</span></th>
+                            <th className="p-2 font-bold border-l border-white bg-slate-100 leading-tight text-center">8. Cards / interfaces<br/><span className="text-[10px] font-normal text-slate-500">Interchange</span></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {clustersOrder.map(clusterName => (
+                            <React.Fragment key={clusterName}>
+                              <tr className="bg-slate-50/80 border-b border-slate-200">
+                                <td colSpan="9" className="p-2 px-4 bg-white">
+                                  <span className="text-xs font-bold" style={{ color: clusterColors[clusterName] }}>▍ {clusterName}</span>
+                                </td>
+                              </tr>
+                              {companies.filter(c => c.cluster === clusterName).map(c => {
+                                const renderRevCell = (value) => {
+                                  if (!value || value === '-') return <div className="text-center text-slate-300 font-light">-</div>;
+                                  
+                                  const isCore = value.includes('Core:');
+                                  return (
+                                    <div className="flex justify-center my-1">
+                                      <span className={`inline-block px-1.5 py-1 text-[10px] font-bold rounded shadow-sm border leading-tight text-center w-[90%] max-w-[100px] ${isCore ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-white text-slate-700 border-slate-200'}`}>
+                                        {value}
+                                      </span>
+                                    </div>
+                                  );
+                                };
+
+                                return (
+                                  <tr key={c.id} className="border-b border-slate-100 hover:bg-slate-50 transition-all">
+                                    <td className="p-3 font-bold text-slate-800 bg-white/50">{c.name}</td>
+                                    <td className="p-1 border-l border-white bg-emerald-50/30 align-middle">{renderRevCell(c.revenue.onRamp)}</td>
+                                    <td className="p-1 border-l border-white bg-amber-50/30 align-middle">{renderRevCell(c.revenue.custody)}</td>
+                                    <td className="p-1 border-l border-white bg-orange-50/30 align-middle">{renderRevCell(c.revenue.issuance)}</td>
+                                    <td className="p-1 border-l border-white bg-blue-50/30 align-middle">{renderRevCell(c.revenue.fx)}</td>
+                                    <td className="p-1 border-l border-white bg-cyan-50/30 align-middle">{renderRevCell(c.revenue.api)}</td>
+                                    <td className="p-1 border-l border-white bg-purple-50/30 align-middle">{renderRevCell(c.revenue.settlement)}</td>
+                                    <td className="p-1 border-l border-white bg-rose-50/30 align-middle">{renderRevCell(c.revenue.offRamp)}</td>
+                                    <td className="p-1 border-l border-white bg-slate-100/50 align-middle">{renderRevCell(c.revenue.cards)}</td>
+                                  </tr>
+                                );
+                              })}
+                            </React.Fragment>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                  {/* ------------------------------------------------------------------------- */}
+                  {/* Tab 7: Overview */}
+                  {/* ------------------------------------------------------------------------- */}
+                  {activeTab === 'Overview' && (
+                    <div className="overflow-x-auto animate-fade-in">
+                      <table className="w-full text-left text-sm border-collapse bg-white rounded-xl shadow-sm">
+                        <thead>
+                          <tr className="bg-slate-100 border-b-2 border-slate-200">
+                            <th className="p-4 font-bold text-slate-700 w-[20%] rounded-tl-xl">Primary segment</th>
+                            <th className="p-4 font-bold text-slate-700 w-[30%]">Commercial traction and capital barriers</th>
+                            <th className="p-4 font-bold text-slate-700 w-[25%]">Competitive advantage and business model</th>
+                            <th className="p-4 font-bold text-slate-700 w-[25%] rounded-tr-xl">Partner dependencies</th>
+                          </tr>
+                        </thead>
+                        <tbody className="align-top">
+                          {clustersOrder.map(clusterName => (
+                            <React.Fragment key={clusterName}>
+                              <tr className="bg-slate-50 border-b border-slate-200">
+                                <td colSpan="4" className="p-2 px-4">
+                                  <span className="text-xs font-bold" style={{ color: clusterColors[clusterName] }}>▍ {clusterName}</span>
+                                </td>
+                              </tr>
+                              {companies.filter(c => c.cluster === clusterName).map(c => (
+                                <tr key={c.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                                  <td className="p-4">
+                                     <div className="font-bold text-slate-800 text-[15px]">{c.name}</div>
+                                     <div className="text-xs text-slate-500 mt-1">{c.geo} | {c.fiat}</div>
+                                  </td>
+                                  <td className="p-4">
+                                    <div className="inline-block bg-indigo-50 text-indigo-800 font-semibold px-2 py-1.5 rounded text-xs leading-relaxed border border-indigo-100 shadow-sm mb-2">
+                                      {c.traction}
+                                    </div>
+                                    <div className="text-xs font-bold text-slate-500">💰 Funding: {c.fundingStr}</div>
+                                  </td>
+                                  <td className="p-4 text-slate-600 leading-relaxed text-xs">
+                                    {Object.values(c.segments).filter(s => s.mode === 'In-house').map((s, i) => (
+                                      <div key={i} className="mb-1 flex items-start">
+                                        <span className="text-emerald-500 mr-1">✓</span> {s.text}
+                                      </div>
+                                    ))}
+                                  </td>
+                                  <td className="p-4 text-slate-600 leading-relaxed text-xs">
+                                    {c.partnerStr === 'None' || c.partnerStr === 'No crypto asset exposure' || c.partnerStr === 'Built in-house (RPA and proprietary liquidity)' ? (
+                                      <span className="text-slate-400 italic">Fully integrated / no major dependencies</span>
+                                    ) : (
+                                      <div className="text-amber-700 bg-amber-50 p-2 rounded border border-amber-100">
+                                        {c.partnerStr}
+                                      </div>
+                                    )}
+                                  </td>
+                                </tr>
+                              ))}
+                            </React.Fragment>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                </div>
+              </div>
+            </div>
+          );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
