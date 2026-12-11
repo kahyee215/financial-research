@@ -1,11 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kah Yee Wong’s research on emerging-market payments, stablecoin settlement and financial infrastructure.">
-  <title>Kah Yee Wong | Research Portfolio</title>
-  <style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research Portfolio | Kah Yee Wong</title><style>
     * { box-sizing: border-box; }
     body { margin: 0; color: #000; background: #fff; font: 18px/1.48 "Times New Roman", Times, serif; }
     main { max-width: 52rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4.25rem) clamp(1.25rem, 5vw, 3rem) 3rem; }
@@ -29,45 +22,9 @@
       .format { display: block; margin-top: .1rem; }
     }
     @media print { main { padding: 0; } @page { margin: 18mm; } }
-  </style>
-</head>
-<body>
-  <main>
-    <header>
-      <h1>Kah Yee Wong</h1>
-      <p>Emerging-market payments, stablecoins and financial infrastructure</p>
-    </header>
-    <section aria-labelledby="research">
-      <h2 id="research">Selected Research</h2>
-      <article>
-        <div class="entry">
-          <h3><a href="brazil.html">Brazil’s Stablecoin Payment Ecosystem</a></h3>
-          <span class="format">Ecosystem map</span>
-        </div>
-        <ul><li>Traces how issuers, liquidity providers and local banks connect stablecoins to Brazilian reais, Pix and cash outlets.</li></ul>
-      </article>
-      <article>
-        <div class="entry">
-          <h3><a href="cash-on-delivery.html">Local Stablecoins for Cash on Delivery</a></h3>
-          <span class="format">Workflow analysis</span>
-        </div>
-        <ul><li>Follows cash from courier collection to merchant settlement and examines where linking deposits to individual orders could shorten reconciliation.</li></ul>
-      </article>
-      <article>
-        <div class="entry">
-          <h3><a href="provider-pricing.html">Comparing Payment Provider Pricing</a></h3>
-          <span class="format">Pricing dashboard</span>
-        </div>
-        <ul><li>Compares provider quotes by corridor and payment rail, including collection fees, FX spreads, payout charges, volume tiers and minimum fees.</li></ul>
-      </article>
-      <article>
-        <div class="entry">
-          <h3><a href="value-chain.html">The Stablecoin Payments Value Chain</a></h3>
-          <span class="format">Company comparison</span>
-        </div>
-        <ul><li>Maps payment companies across five layers, from bank accounts to distribution, and identifies which functions each operates or sources from partners.</li></ul>
-      </article>
-    </section>
-  </main>
-</body>
-</html>
+  
+time{display:block;font-size:.84rem;color:#606060;margin:.12rem 0 .38rem;font-variant-numeric:lining-nums}
+article{margin-top:1.6rem}article li+li{margin-top:.2rem}.brief header{text-align:left;margin:1.6rem 0}.brief h1{font-size:clamp(1.9rem,4vw,2.65rem)}.brief h2{margin:2rem 0 .6rem;text-transform:none}
+nav,a{overflow-wrap:anywhere}nav{font-size:.95rem}.brief p{margin:.7rem 0}.brief figure{margin:1rem 0}.brief figcaption,.note{font-size:.91rem;color:#444}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.96rem}th,td{padding:.55rem .5rem;border-bottom:1px solid #ccc;text-align:left;vertical-align:top}th{background:#f4f4f4}ol.flow{padding-left:1.6rem;border-left:1px solid #888;margin:1.2rem .5rem}ol.flow li{padding:.22rem 0 .35rem .2rem}ol.flow li::marker{font-weight:bold}.ranges{display:grid;grid-template-columns:minmax(5.2rem,1fr) 2fr minmax(5rem,auto);align-items:center;gap:.6rem;font-size:.91rem;margin:.7rem 0}.track{position:relative;height:1rem;background:#eee}.range{position:absolute;top:25%;height:50%;background:#324959;min-width:3px}.sources{font-size:.92rem}.sources a{display:inline-block;margin:0 1rem .45rem 0}
+@media(max-width:40rem){.brief main{padding-inline:1rem}th,td{padding:.38rem .28rem}.tablewrap table{min-width:30rem}.brief h1{line-height:1.14}.ranges{gap:.4rem}}
+</style></head><body><main><header><h1>Kah Yee Wong</h1><p>Emerging-market payments, stablecoins and financial infrastructure</p></header><section><h2>Selected Research</h2><article><div class="entry"><h3><a href="payment-tokens.html">Payment Tokens: Stripe SPT and PayPal Braintree Delegated Payment Token</a></h3><span class="format">Checkout workflows</span></div><time datetime="2026-12-02">2 December 2026</time><ul><li>The platform that accepts the order can charge the customer and pay the seller separately. Identifying the authorised recipient matters at both steps.</li><li>Stripe grants a scoped credential to a recipient. In PayPal’s Braintree checkout, the merchant receives a single-use nonce bound to its merchant ID.</li></ul></article><article><div class="entry"><h3><a href="network-tokens.html">Network Tokens: Visa Intelligent Commerce and Mastercard Agent Pay</a></h3><span class="format">Card network comparison</span></div><time datetime="2026-11-30">30 November–2 December 2026</time><ul><li>One card can have separate credentials for a phone wallet and a shopping agent. The token identifies the funding card within its permitted context.</li><li>Consumer consent, agent recognition and the issuing bank’s authorisation are three separate checks in a purchase.</li></ul></article><article><div class="entry"><h3><a href="financial-personal-agent.html">Financial Personal Agent</a></h3><span class="format">Product landscape</span></div><time datetime="2026-11-20">20 November 2026</time><ul><li>PortfolioPilot and Silvia can analyse linked assets while leaving execution to the user. The value of assets connected measures a different activity from assets managed.</li><li>Sequence can route cash by rule and Composer can execute a strategy. Comparing either with an advisory app requires asking who can initiate a transaction.</li></ul></article><article><div class="entry"><h3><a href="provider-pricing.html">Comparing Payment Provider Pricing</a></h3><span class="format">Pricing dashboard</span></div><time datetime="2026-08">August 2026</time><ul><li>The lowest collection quote can lose its advantage once conversion, payout and minimum fees are included. Volume tiers change which rate applies.</li><li>A published merchant collection fee covers only one leg. A corridor-wide comparison also needs the settlement asset and the charging basis for each leg.</li></ul></article><article><div class="entry"><h3><a href="bank-accounts.html">Cross River Bank and Lead Bank</a></h3><span class="format">Banking architecture</span></div><time datetime="2026-07-07">7 July 2026</time><ul><li>A merchant can have routable account details inside a pooled programme. A unique number alone does not establish that the merchant has a separate deposit account.</li><li>Cross River organises balances under a master account. Lead exposes account numbers, entities and balances as distinct objects a platform can connect.</li></ul></article><article><div class="entry"><h3><a href="cash-on-delivery.html">Local Stablecoins for Cash on Delivery</a></h3><span class="format">Workflow analysis</span></div><time datetime="2026-06-25">June 2026</time><ul><li>A stablecoin ledger can link a confirmed depot deposit to a batch of orders. Counting and depositing physical cash still takes time.</li><li>The model shortens a roughly 15-day cash cycle to about seven days by compressing cross-border conversion and remittance. This is a scenario estimate.</li></ul></article><article><div class="entry"><h3><a href="africa-payments.html">NALA, Flutterwave and Yellow Card</a></h3><span class="format">Country and channel comparison</span></div><time datetime="2026-06-23">June 2026</time><ul><li>Flutterwave’s merchant collection channels, NALA’s remittance payouts and Yellow Card’s local fiat liquidity serve different legs of a payment.</li><li>Two providers can list the same country while reaching different wallets. Coverage depends on direction, currency and the network available to the recipient.</li></ul></article><article><div class="entry"><h3><a href="brazil.html">Brazil’s Stablecoin Payment Ecosystem</a></h3><span class="format">Ecosystem map</span></div><time datetime="2026-06-09">June 2026</time><ul><li>Circle reaches users through banks and banking software. Tether’s SmartPay route connects USDT to Pix and cash access points.</li><li>A distributor can reach Brazilian users through a partner. Its presence alone establishes neither direct Pix access nor local settlement capacity.</li></ul></article><article><div class="entry"><h3><a href="otc-quotes.html">OTC Quotes in Brazil, Nigeria and the UAE</a></h3><span class="format">Three-market quote study</span></div><time datetime="2026-05-12">12 May 2026</time><ul><li>The Nigerian official and parallel-market dollar references differed by 4.28% on 7 January. Using a different benchmark changes the apparent premium.</li><li>UAE quotes clustered near the dirham’s dollar peg. Size, cash versus bank delivery, fees and settlement time can still distinguish two offers.</li></ul></article><article><div class="entry"><h3><a href="value-chain.html">Stablecoin Payments Industry Research</a></h3><span class="format">Company comparison</span></div><time datetime="2026-03">March 2026</time><ul><li>Banks can earn a deposit margin, liquidity providers an FX spread, and card programmes a share of interchange. Each revenue source depends on a different part of the payment.</li><li>Prefunded market makers commit capital across currencies. An API that routes to those providers can offer similar coverage while carrying less inventory.</li></ul></article></section></main></body></html>

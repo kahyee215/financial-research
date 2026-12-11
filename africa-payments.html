@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NALA, Flutterwave and Yellow Card | Kah Yee Wong</title><style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #000; background: #fff; font: 18px/1.48 "Times New Roman", Times, serif; }
+    main { max-width: 52rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4.25rem) clamp(1.25rem, 5vw, 3rem) 3rem; }
+    header { text-align: center; margin-bottom: 2.5rem; }
+    h1 { margin: 0; font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1.1; }
+    header p { margin: .5rem 0 0; text-wrap: balance; }
+    h2 { margin: 0; padding-bottom: .22rem; border-bottom: 1px solid; font-size: 1.14rem; line-height: 1.25; text-transform: uppercase; }
+    article { margin-top: 1.25rem; break-inside: avoid; }
+    .entry { display: flex; justify-content: space-between; align-items: baseline; gap: .4rem 1rem; }
+    h3 { margin: 0; font-size: 1.22rem; line-height: 1.32; }
+    a, a:visited { color: #000; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid; outline-offset: 4px; }
+    .format { font-size: 1rem; font-style: italic; white-space: nowrap; }
+    ul { margin: .32rem 0 0; padding-left: 1.3rem; }
+    li { padding-left: .12rem; }
+    @media (max-width: 40rem) {
+      body { font-size: 17px; }
+      header { margin-bottom: 1.8rem; }
+      .entry { display: block; }
+      .format { display: block; margin-top: .1rem; }
+    }
+    @media print { main { padding: 0; } @page { margin: 18mm; } }
+  
+time{display:block;font-size:.84rem;color:#606060;margin:.12rem 0 .38rem;font-variant-numeric:lining-nums}
+article{margin-top:1.6rem}article li+li{margin-top:.2rem}.brief header{text-align:left;margin:1.6rem 0}.brief h1{font-size:clamp(1.9rem,4vw,2.65rem)}.brief h2{margin:2rem 0 .6rem;text-transform:none}
+nav,a{overflow-wrap:anywhere}nav{font-size:.95rem}.brief p{margin:.7rem 0}.brief figure{margin:1rem 0}.brief figcaption,.note{font-size:.91rem;color:#444}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.96rem}th,td{padding:.55rem .5rem;border-bottom:1px solid #ccc;text-align:left;vertical-align:top}th{background:#f4f4f4}ol.flow{padding-left:1.6rem;border-left:1px solid #888;margin:1.2rem .5rem}ol.flow li{padding:.22rem 0 .35rem .2rem}ol.flow li::marker{font-weight:bold}.ranges{display:grid;grid-template-columns:minmax(5.2rem,1fr) 2fr minmax(5rem,auto);align-items:center;gap:.6rem;font-size:.91rem;margin:.7rem 0}.track{position:relative;height:1rem;background:#eee}.range{position:absolute;top:25%;height:50%;background:#324959;min-width:3px}.sources{font-size:.92rem}.sources a{display:inline-block;margin:0 1rem .45rem 0}
+@media(max-width:40rem){.brief main{padding-inline:1rem}th,td{padding:.38rem .28rem}.tablewrap table{min-width:30rem}.brief h1{line-height:1.14}.ranges{gap:.4rem}}
+</style></head><body class="brief"><main><nav><a href="index.html">Kah Yee Wong · Selected Research</a></nav><header><h1>NALA, Flutterwave and Yellow Card</h1><time datetime="2026-06-23">June 2026</time><p>Country coverage is only meaningful after specifying who pays, who receives and how local money reaches the recipient.</p></header><section><h2>Which leg does each provider serve?</h2><div class="tablewrap"><table><thead><tr><th scope="col">Provider</th><th scope="col">Starting use case</th><th scope="col">What to check in a corridor</th></tr></thead><tbody><tr><th scope="row">NALA / Rafiki</th><td>Consumer remittances and business access to local payouts</td><td>Can the sender fund the transfer, and can the recipient receive it at their bank or wallet?</td></tr><tr><th scope="row">Flutterwave</th><td>Merchant collections and payouts across local methods</td><td>Does the merchant need card, bank transfer, USSD or mobile money? Collection and payout method lists differ.</td></tr><tr><th scope="row">Yellow Card</th><td>Stablecoin conversion against local fiat liquidity</td><td>Which asset can be sold, how much local currency is executable, and which endpoint can receive it?</td></tr></tbody></table></div></section><section><h2>Why three regional coverage lists mean different things</h2><div class="tablewrap"><table><thead><tr><th scope="col">Region</th><th scope="col">Routing question</th><th scope="col">Observable difference</th></tr></thead><tbody><tr><th scope="row">Africa</th><td>Which local wallet or bank is reachable in this country?</td><td>M-PESA, MTN, Airtel, Orange and Wave are distinct networks. Nigerian collection methods and Francophone mobile wallets illustrate different integration requirements.</td></tr><tr><th scope="row">Europe</th><td>Can a customer fund the transfer by card or bank account?</td><td>SEPA and IBAN-based transfers can provide a common funding interface across countries.</td></tr><tr><th scope="row">Latin America</th><td>Can the provider settle into the domestic instant payment system?</td><td>Pix in Brazil provides a bank-rail endpoint. The key checks shift to bank access, conversion costs and local liquidity.</td></tr></tbody></table></div></section><section><h2>A practical coverage unit</h2><p>Record each observation as country × currency × direction × method. For a business paying a Kenyan supplier, a listing for card collection in Kenya says little about whether the supplier can receive KES in its particular mobile wallet.</p></section><section><h2>Sources</h2><div class="sources"><a href="https://developer.flutterwave.com/docs/collections-inflow/payment-methods">Flutterwave · Collection methods</a><a href="https://developer.flutterwave.com/docs/payout-outflow/introduction">Flutterwave · Payouts</a><a href="https://www.rafiki.co/">Rafiki</a><a href="https://yellowcard.io/">Yellow Card</a></div></section></main></body></html>
